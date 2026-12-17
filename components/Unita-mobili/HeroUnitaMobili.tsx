@@ -68,7 +68,9 @@ export default function HeroUnitaMobili({
           </div>
 
           {/* Titolo */}
-          <h1 className="mx-auto mb-8 max-w-3xl text-[2.25rem] font-bold leading-tight text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.3)]">
+          <h1
+            style={{ color: '#ffffff' }}
+            className="mx-auto mb-8 max-w-3xl text-[2.25rem] font-bold leading-tight text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.3)]">
             {title}
           </h1>
 
