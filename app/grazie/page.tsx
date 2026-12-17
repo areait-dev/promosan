@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CheckCircle2, Phone } from 'lucide-react';
 import Footer from '../../components/Footer/Footer';
-import LeadTracker from '../../components/Contatti/LeadTracker';
 
-// Pagina di conversione (Google Ads): non indicizzabile, fuori da sitemap e menu.
+// Pagina di ringraziamento statica: non indicizzabile, fuori da sitemap e menu.
+// La conversione non parte più da qui ma dal form, dopo l'invio riuscito (lib/analytics.ts).
 export const metadata: Metadata = {
   title: 'Grazie | PromoSan',
   robots: { index: false, follow: false },
@@ -13,7 +13,6 @@ export const metadata: Metadata = {
 export default function GraziePage() {
   return (
     <>
-      <LeadTracker />
       <main>
         <section style={{ padding: '6rem 0', background: '#f9fafb' }}>
           <div style={{ maxWidth: '640px', margin: '0 auto', padding: '0 1rem' }}>

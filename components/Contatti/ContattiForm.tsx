@@ -1,7 +1,7 @@
 // src/components/contatti/ContattiForm.tsx
 'use client';
 
-import React, { useState, FormEvent, ChangeEvent } from 'react';
+import React, { useRef, useState, FormEvent, ChangeEvent } from 'react';
 import {
   Send,
   User,
@@ -20,6 +20,8 @@ import {
 } from 'lucide-react';
 import { T, useT } from "@/components/Testi";
 import { validatePiva, pivaErrorMessage } from "@/lib/validation/piva";
+import { trackLead } from "@/lib/analytics";
+import { trackMetaEvent } from "@/lib/metaPixel";
 
 interface FormData {
   nome: string;
@@ -27,21 +29,43 @@ interface FormData {
   azienda: string;
   partitaIva: string;
   telefono: string;
+  contatto: string;
   servizio: string;
   dipendenti: string;
   messaggio: string;
   privacy: boolean;
 }
 
-export default function ContattiForm() {
+interface ContattiFormProps {
+  /** 'short' = form breve per le pagine di servizio (Nome, Azienda, Telefono o Email, Dipendenti). */
+  variant?: 'full' | 'short';
+  /** Valore della select servizio impostato in automatico (es. 'medicina', 'unita-mobili'). */
+  service?: string;
+  /** Nome del form inviato a GA4 (generate_lead.form_name). */
+  formName?: string;
+  /** id HTML del contenitore, usato come ancora (#preventivo). */
+  id?: string;
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export default function ContattiForm({
+  variant = 'full',
+  service = '',
+  formName = 'contatti',
+  id,
+}: ContattiFormProps = {}) {
   const t = useT();
+  const isShort = variant === 'short';
+  const submitting = useRef(false);
   const [formData, setFormData] = useState<FormData>({
     nome: '',
     email: '',
     azienda: '',
     partitaIva: '',
     telefono: '',
-    servizio: '',
+    contatto: '',
+    servizio: service,
     dipendenti: '',
     messaggio: '',
     privacy: false
@@ -79,21 +103,53 @@ export default function ContattiForm() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Anti doppio submit (doppio clic / Invio ripetuto prima del re-render).
+    if (submitting.current) return;
+    submitting.current = true;
     setStatus('loading');
     setFeedback('');
 
-    const piva = validatePiva(formData.partitaIva);
-    if (!piva.valid) {
-      setPivaError(pivaErrorMessage(piva.error));
-      setStatus('idle');
-      return;
+    // Partita IVA facoltativa: si valida solo se compilata.
+    if (formData.partitaIva.trim()) {
+      const piva = validatePiva(formData.partitaIva);
+      if (!piva.valid) {
+        setPivaError(pivaErrorMessage(piva.error));
+        setStatus('idle');
+        submitting.current = false;
+        return;
+      }
+    }
+
+    // Form breve: un solo campo "Telefono o Email" smistato in base al contenuto.
+    let email = formData.email.trim();
+    let telefono = formData.telefono.trim();
+    if (isShort) {
+      const contatto = formData.contatto.trim();
+      if (contatto.includes('@')) {
+        email = contatto;
+        telefono = '';
+        if (!EMAIL_RE.test(email)) {
+          setStatus('error');
+          setFeedback(t("contatti-form.email-non-valida", "Inserisci un indirizzo email valido."));
+          submitting.current = false;
+          return;
+        }
+      } else {
+        telefono = contatto;
+        if (contatto.replace(/\D/g, '').length < 6) {
+          setStatus('error');
+          setFeedback(t("contatti-form.telefono-o-email-non-valido", "Inserisci un numero di telefono o un'email validi."));
+          submitting.current = false;
+          return;
+        }
+      }
     }
 
     try {
       const res = await fetch('/api/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({ ...formData, email, telefono, variante: variant })
       });
 
       const data = await res.json().catch(() => ({}));
@@ -104,19 +160,27 @@ export default function ContattiForm() {
         throw new Error(data.error || 'Invio non riuscito. Riprova più tardi.');
       }
 
-      // Caricamento completo (non router.push) così il tag Google Ads rileva
-      // sempre la visita. L'evento GA4 generate_lead parte da /grazie
-      // (LeadTracker). Lo stato resta 'loading' (pulsante disabilitato) fino
-      // al cambio pagina.
-      window.location.assign('/grazie');
+      // Invio riuscito (risposta OK dell'API): solo qui parte la conversione.
+      trackLead({
+        formName,
+        service: formData.servizio,
+        employees: formData.dipendenti,
+        email,
+      });
+      trackMetaEvent('Lead');
+      setStatus('success');
+      setFeedback(t("contatti-form.richiesta-inviata", "Grazie, abbiamo ricevuto la tua richiesta. Ti ricontatteremo entro 24 ore lavorative."));
+      // submitting resta true: il form è sostituito dal messaggio di conferma.
     } catch (err) {
+      submitting.current = false;
       setStatus('error');
       setFeedback(err instanceof Error ? err.message : t("contatti-form.si-e-verificato-un-errore-riprova", "Si è verificato un errore. Riprova più tardi."));
     }
   };
 
   return (
-    <div style={{
+    <div id={id} style={{
+      scrollMarginTop: '6rem',
       background: '#ffffff',
       borderRadius: '1rem',
       boxShadow: '0 10px 30px rgba(0, 0, 0, 0.04)',
@@ -176,13 +240,13 @@ export default function ContattiForm() {
             textTransform: 'uppercase',
             letterSpacing: '0.5px'
           }}>
-            <T k="contatti-form.invia-un-messaggio">INVIA UN MESSAGGIO</T>
+            {isShort ? <T k="contatti-form.richiedi-un-preventivo-titolo">RICHIEDI UN PREVENTIVO</T> : <T k="contatti-form.invia-un-messaggio">INVIA UN MESSAGGIO</T>}
           </h2>
           <p style={{ 
             color: '#475569',
             fontSize: '0.85rem'
           }}>
-            <T k="contatti-form.compila-il-form-per-ricevere-un">Compila il form per ricevere un preventivo personalizzato</T>
+            {isShort ? <T k="contatti-form.compila-il-form-breve">Lasciaci i tuoi recapiti: ti ricontatteremo entro 24 ore lavorative</T> : <T k="contatti-form.compila-il-form-per-ricevere-un">Compila il form per ricevere un preventivo personalizzato</T>}
           </p>
         </div>
       </div>
@@ -191,6 +255,26 @@ export default function ContattiForm() {
         padding: '2rem'
       }}>
         {/* Form */}
+        {status === 'success' ? (
+          <div
+            role="status"
+            style={{
+              display: 'flex',
+              gap: '0.75rem',
+              alignItems: 'flex-start',
+              padding: '1rem 1.25rem',
+              borderRadius: '0.75rem',
+              fontSize: '0.95rem',
+              lineHeight: 1.5,
+              background: '#ecfdf5',
+              color: '#065f46',
+              border: '1px solid #a7f3d0'
+            }}
+          >
+            <CheckCircle2 size={20} style={{ marginTop: '0.1rem', flexShrink: 0 }} />
+            <span>{feedback}</span>
+          </div>
+        ) : (
         <form onSubmit={handleSubmit}>
           {/* Griglia - 2 colonne desktop, 1 colonna mobile */}
           <div className="form-grid" style={{
@@ -235,6 +319,7 @@ export default function ContattiForm() {
             </div>
 
             {/* Email */}
+            {!isShort && (
             <div>
               <label style={{
                 display: 'block',
@@ -268,6 +353,7 @@ export default function ContattiForm() {
                 }}
               />
             </div>
+            )}
 
             {/* Azienda */}
             <div>
@@ -304,6 +390,7 @@ export default function ContattiForm() {
             </div>
 
             {/* Partita IVA */}
+            {!isShort && (
             <div>
               <label style={{
                 display: 'block',
@@ -315,14 +402,13 @@ export default function ContattiForm() {
                 letterSpacing: '0.5px'
               }}>
                 <FileText size={14} style={{ marginRight: '0.5rem', color: '#1a365d' }} />
-                <T k="contatti-form.partita-iva">Partita IVA *</T>
+                <T k="contatti-form.partita-iva-facoltativa">Partita IVA (facoltativa)</T>
               </label>
               <input
                 type="text"
                 name="partitaIva"
                 value={formData.partitaIva}
                 onChange={handleChange}
-                required
                 inputMode="numeric"
                 onBlur={handlePivaBlur}
                 aria-invalid={!!pivaError}
@@ -346,6 +432,7 @@ export default function ContattiForm() {
                 </p>
               )}
             </div>
+            )}
 
             {/* Telefono */}
             <div>
@@ -359,15 +446,16 @@ export default function ContattiForm() {
                 letterSpacing: '0.5px'
               }}>
                 <Phone size={14} style={{ marginRight: '0.5rem', color: '#1a365d' }} />
-                <T k="contatti-form.telefono">Telefono *</T>
+                {isShort ? <T k="contatti-form.telefono-o-email">Telefono o Email *</T> : <T k="contatti-form.telefono">Telefono *</T>}
               </label>
               <input 
-                type="tel" 
-                name="telefono"
-                value={formData.telefono}
+                type={isShort ? 'text' : 'tel'}
+                name={isShort ? 'contatto' : 'telefono'}
+                value={isShort ? formData.contatto : formData.telefono}
                 onChange={handleChange}
                 required
-                placeholder="+39 123456789"
+                autoComplete={isShort ? 'tel' : undefined}
+                placeholder={isShort ? t("contatti-form.telefono-o-email-placeholder", "+39 123456789 oppure email") : "+39 123456789"}
                 className="form-input-field"
                 style={{
                   width: '100%',
@@ -383,6 +471,7 @@ export default function ContattiForm() {
             </div>
 
             {/* Servizio */}
+            {!isShort && (
             <div>
               <label htmlFor="servizio" style={{
                 display: 'block',
@@ -423,6 +512,7 @@ export default function ContattiForm() {
                 <option value="formazione"><T k="contatti-form.formazione">Formazione</T></option>
               </select>
             </div>
+            )}
 
             {/* Dipendenti */}
             <div>
@@ -465,6 +555,7 @@ export default function ContattiForm() {
             </div>
 
             {/* Messaggio - occupa 2 colonne su desktop, 1 su mobile */}
+            {!isShort && (
             <div style={{ gridColumn: 'span 2' }}>
               <label style={{
                 display: 'block',
@@ -476,13 +567,12 @@ export default function ContattiForm() {
                 letterSpacing: '0.5px'
               }}>
                 <MessageCircle size={14} style={{ marginRight: '0.5rem', color: '#1a365d' }} />
-                <T k="contatti-form.messaggio">Messaggio *</T>
+                <T k="contatti-form.messaggio-facoltativo">Messaggio (facoltativo)</T>
               </label>
               <textarea 
                 name="messaggio"
                 value={formData.messaggio}
                 onChange={handleChange}
-                required 
                 rows={4}
                 placeholder={t("contatti-form.descrivici-le-tue-esigenze", "Descrivici le tue esigenze...")}
                 className="form-input-field"
@@ -510,6 +600,7 @@ export default function ContattiForm() {
                 <T k="contatti-form.piu-informazioni-ci-fornisci-piu-preciso">Più informazioni ci fornisci, più preciso sarà il nostro preventivo</T>
               </p>
             </div>
+            )}
           </div>
 
           {/* Privacy */}
@@ -561,8 +652,8 @@ export default function ContattiForm() {
             <span><T k="contatti-form.i-tuoi-dati-sono-protetti-e">I tuoi dati sono protetti e sicuri</T></span>
           </div>
 
-          {/* Messaggio di feedback */}
-          {status !== 'idle' && status !== 'loading' && feedback && (
+          {/* Messaggio di feedback (errori) */}
+          {status === 'error' && feedback && (
             <div
               role="status"
               style={{
@@ -574,16 +665,12 @@ export default function ContattiForm() {
                 borderRadius: '0.75rem',
                 fontSize: '0.875rem',
                 lineHeight: 1.5,
-                background: status === 'success' ? '#ecfdf5' : '#fef2f2',
-                color: status === 'success' ? '#065f46' : '#991b1b',
-                border: `1px solid ${status === 'success' ? '#a7f3d0' : '#fecaca'}`
+                background: '#fef2f2',
+                color: '#991b1b',
+                border: '1px solid #fecaca'
               }}
             >
-              {status === 'success' ? (
-                <CheckCircle2 size={16} style={{ marginTop: '0.15rem', flexShrink: 0 }} />
-              ) : (
-                <AlertCircle size={16} style={{ marginTop: '0.15rem', flexShrink: 0 }} />
-              )}
+              <AlertCircle size={16} style={{ marginTop: '0.15rem', flexShrink: 0 }} />
               <span>{feedback}</span>
             </div>
           )}
@@ -619,6 +706,7 @@ export default function ContattiForm() {
             {status === 'loading' ? t("contatti-form.invio-in-corso", "Invio in corso...") : t("contatti-form.richiedi-preventivo", "Richiedi preventivo")}
           </button>
         </form>
+        )}
       </div>
     </div>
   );

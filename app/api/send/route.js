@@ -1,7 +1,6 @@
 // app/api/send/route.js
 import { Resend } from 'resend';
 import { validatePiva, pivaErrorMessage } from '@/lib/validation/piva';
-import { LEAD_COOKIE } from '@/lib/leadCookie';
 
 // Etichette leggibili per i valori delle select del form.
 const SERVIZI = {
@@ -60,23 +59,39 @@ export async function POST(request) {
     dipendenti = '',
     messaggio = '',
     privacy = false,
+    variante = 'full',
   } = body || {};
 
-  // Validazione dei campi obbligatori.
-  if (!nome.trim() || !email.trim() || !telefono.trim() || !partitaIva.trim() || !messaggio.trim() || !privacy) {
+  // Validazione dei campi obbligatori. Partita IVA e messaggio sono facoltativi.
+  // Il form breve delle pagine di servizio chiede un solo recapito (telefono o email).
+  const breve = variante === 'breve' || variante === 'short';
+  const hasContact = breve ? !!(email.trim() || telefono.trim()) : !!(email.trim() && telefono.trim());
+  if (!nome.trim() || !hasContact || !servizio.trim() || !privacy) {
     return Response.json(
       { success: false, error: 'Compila tutti i campi obbligatori e accetta la privacy policy.' },
       { status: 400 }
     );
   }
 
-  const piva = validatePiva(partitaIva);
-  if (!piva.valid) {
-    const message = pivaErrorMessage(piva.error);
+  if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
     return Response.json(
-      { success: false, error: message, fieldErrors: { partitaIva: message } },
+      { success: false, error: 'Inserisci un indirizzo email valido.' },
       { status: 400 }
     );
+  }
+
+  // Partita IVA: validata solo se compilata.
+  let pivaValue = '';
+  if (partitaIva.trim()) {
+    const piva = validatePiva(partitaIva);
+    if (!piva.valid) {
+      const message = pivaErrorMessage(piva.error);
+      return Response.json(
+        { success: false, error: message, fieldErrors: { partitaIva: message } },
+        { status: 400 }
+      );
+    }
+    pivaValue = piva.value;
   }
 
   if (!process.env.RESEND_API_KEY) {
@@ -93,21 +108,21 @@ export async function POST(request) {
     const { error } = await resend.emails.send({
       from: 'info@promosan.eu',
       to: 'info@promosan.eu',
-      replyTo: email,
+      ...(email.trim() ? { replyTo: email.trim() } : {}),
       subject: `Nuova richiesta dal sito — ${nome}`,
       html: `
         <h2>Nuova richiesta di preventivo</h2>
         <ul>
           <li><strong>Nome e cognome:</strong> ${escapeHtml(nome)}</li>
-          <li><strong>Email:</strong> ${escapeHtml(email)}</li>
+          <li><strong>Email:</strong> ${escapeHtml(email) || '—'}</li>
           <li><strong>Azienda:</strong> ${escapeHtml(azienda) || '—'}</li>
-          <li><strong>Partita IVA:</strong> ${escapeHtml(piva.value)}</li>
-          <li><strong>Telefono:</strong> ${escapeHtml(telefono)}</li>
+          <li><strong>Partita IVA:</strong> ${escapeHtml(pivaValue) || '—'}</li>
+          <li><strong>Telefono:</strong> ${escapeHtml(telefono) || '—'}</li>
           <li><strong>Servizio di interesse:</strong> ${escapeHtml(servizioLabel)}</li>
           <li><strong>Numero dipendenti:</strong> ${escapeHtml(dipendenti) || '—'}</li>
         </ul>
         <p><strong>Messaggio:</strong></p>
-        <p>${escapeHtml(messaggio).replace(/\n/g, '<br/>')}</p>
+        <p>${escapeHtml(messaggio).replace(/\n/g, '<br/>') || '—'}</p>
       `,
     });
 
@@ -124,14 +139,7 @@ export async function POST(request) {
     // Un errore qui non deve far fallire la richiesta: la mail è già partita.
     await logToSheet({ servizio: servizioLabel, dipendenti, azienda });
 
-    // Cookie di breve durata: autorizza l'accesso a /grazie (e l'evento
-    // generate_lead) solo dopo un invio riuscito. Leggibile dal client, che lo
-    // consuma al primo accesso.
-    const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
-    return Response.json(
-      { success: true },
-      { headers: { 'Set-Cookie': `${LEAD_COOKIE}=1; Path=/; Max-Age=120; SameSite=Lax${secure}` } }
-    );
+    return Response.json({ success: true });
   } catch (err) {
     console.error('[Resend] Eccezione invio:', err);
     return Response.json(
