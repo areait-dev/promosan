@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { LEAD_COOKIE } from '@/lib/leadCookie';
 import { trackMetaEvent } from '@/lib/metaPixel';
-import { GOOGLE_ADS_CONVERSION_SEND_TO } from '@/lib/site';
+import { GADS_ID, GADS_LEAD_LABEL } from '@/lib/analytics';
 
 // Su /grazie: se il cookie di invio riuscito è presente lo consuma e invia
 // generate_lead (una sola volta); altrimenti rimanda l'utente al form.
@@ -26,7 +26,7 @@ export default function LeadTracker() {
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'generate_lead', { form: 'preventivo_b2b' });
       window.gtag('event', 'conversion', {
-        send_to: GOOGLE_ADS_CONVERSION_SEND_TO,
+        send_to: `${GADS_ID}/${GADS_LEAD_LABEL}`,
         value: 1.0,
         currency: 'EUR',
       });

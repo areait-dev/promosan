@@ -15,7 +15,6 @@ interface Preferences {
 
 declare global {
   interface Window {
-    gtag?: (...args: unknown[]) => void;
     openCookiePreferences?: () => void;
   }
 }

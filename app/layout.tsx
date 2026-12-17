@@ -5,11 +5,12 @@ import "./globals.css";
 import PreviewBanner from "../components/PreviewBanner";
 import CookieBanner from "../components/CookieBanner/CookieBanner";
 import MetaPixel from "../components/MetaPixel";
+import GoogleTag from "../components/GoogleTag";
 import ScrollRevealProvider from "../components/ScrollRevealProvider";
 import Navbar from "../components/Navbar/Navbar";
 import BackToTop from "../components/BackToTop";
 import { getGlobalOptions } from "../lib/wordpress";
-import { SITE_URL, GOOGLE_ADS_ID } from "../lib/site";
+import { SITE_URL } from "../lib/site";
 import { TestiProvider } from "../components/Testi";
 
 // Self-hosted da Next (nessun round-trip verso fonts.googleapis.com, niente FOUT).
@@ -109,17 +110,7 @@ export default async function RootLayout({
             } catch (e) {}
           `}
         </Script>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-J6SFHPQRG6"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            gtag('js', new Date());
-            gtag('config', 'G-J6SFHPQRG6');
-            gtag('config', '${GOOGLE_ADS_ID}');
-          `}
-        </Script>
+        <GoogleTag />
       </head>
       <body className="antialiased" suppressHydrationWarning>
         {/* Banner visibile solo in Draft Mode (preview contenuti non pubblicati) */}
