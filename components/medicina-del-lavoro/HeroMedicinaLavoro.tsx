@@ -62,11 +62,21 @@ export default function HeroMedicinaLavoro({
             {title}
           </h1>
 
-          {children}
-
-          <button onClick={scrollToContent} className="btn btn-white">
-            {ctaLabel}
-          </button>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '1rem',
+            }}
+          >
+            {children}
+            <button onClick={scrollToContent} className="btn btn-white">
+              {ctaLabel}
+            </button>
+          </div>
 
           {/* Scroll Indicator */}
           <div className="scroll-indicator">

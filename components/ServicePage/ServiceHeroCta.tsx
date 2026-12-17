@@ -5,18 +5,9 @@ export const SERVICE_PHONE_HREF = 'tel:+390932862613';
 export const QUOTE_FORM_ID = 'preventivo';
 
 // CTA sotto il titolo dell'hero delle pagine di servizio: ancora al form in pagina
-// + numero cliccabile. I clic su tel: sono tracciati da ContactClickTracker.
+// (il layout orizzontale con il secondo pulsante è nell'hero della pagina).
 export default function ServiceHeroCta() {
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: '1rem',
-        marginBottom: '2rem',
-      }}
-    >
       <a
         href={`#${QUOTE_FORM_ID}`}
         style={{
@@ -33,6 +24,5 @@ export default function ServiceHeroCta() {
       >
         <T k="service-cta.richiedi-preventivo">Richiedi preventivo</T>
       </a>
-    </div>
   );
 }

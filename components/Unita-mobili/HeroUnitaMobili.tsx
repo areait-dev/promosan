@@ -78,17 +78,15 @@ export default function HeroUnitaMobili({
             {title}
           </h1>
 
-          {children}
-
           {/* CTA Buttons */}
-          <div className="mb-8 flex flex-col items-center justify-center gap-4">
+          <div className="mb-8 flex flex-row flex-wrap items-center justify-center gap-4">
+            {children}
             <a
               href={btn1Link}
               className="inline-block rounded-2xl bg-accent px-7 py-3 font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-primary hover:shadow-2xl"
             >
               {btn1Label}
             </a>
-
           </div>
 
           {/* Scroll Indicator */}
