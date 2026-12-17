@@ -6,6 +6,7 @@ import PreviewBanner from "../components/PreviewBanner";
 import CookieBanner from "../components/CookieBanner/CookieBanner";
 import MetaPixel from "../components/MetaPixel";
 import GoogleTag from "../components/GoogleTag";
+import ContactClickTracker from "../components/ContactClickTracker";
 import ScrollRevealProvider from "../components/ScrollRevealProvider";
 import Navbar from "../components/Navbar/Navbar";
 import BackToTop from "../components/BackToTop";
@@ -122,6 +123,7 @@ export default async function RootLayout({
           <BackToTop />
           <CookieBanner />
           <MetaPixel />
+          <ContactClickTracker />
         </TestiProvider>
       </body>
     </html>
