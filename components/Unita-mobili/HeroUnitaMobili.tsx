@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import Image from 'next/image';
 
 export interface HeroUnitaMobiliProps {
@@ -10,6 +11,8 @@ export interface HeroUnitaMobiliProps {
   btn2Label?: string;
   btn2Link?: string;
   backgroundImage?: string;
+  /** Contenuto sotto il titolo (CTA preventivo / telefono). */
+  children?: ReactNode;
 }
 
 const DEFAULT_BADGE = 'Unità mobili';
@@ -27,6 +30,7 @@ export default function HeroUnitaMobili({
   btn2Label = DEFAULT_BTN2_LABEL,
   btn2Link = DEFAULT_BTN2_LINK,
   backgroundImage = '/assets/img/camper5.png',
+  children,
 }: HeroUnitaMobiliProps = {}) {
   const scrollToContent = () => {
     const heroSection = document.querySelector('section');
@@ -139,6 +143,8 @@ export default function HeroUnitaMobili({
           }}>
             {title}
           </h1>
+
+          {children}
           
           {/* CTA Buttons */}
           <div style={{

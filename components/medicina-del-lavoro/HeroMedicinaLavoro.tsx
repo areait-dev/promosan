@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode } from 'react';
 import Image from 'next/image';
 
 export interface HeroMedicinaLavoroProps {
@@ -7,6 +8,8 @@ export interface HeroMedicinaLavoroProps {
   title?: string;
   ctaLabel?: string;
   backgroundImage?: string;
+  /** Contenuto sotto il titolo (CTA preventivo / telefono). */
+  children?: ReactNode;
 }
 
 const DEFAULT_BADGE = 'Medicina del Lavoro';
@@ -18,6 +21,7 @@ export default function HeroMedicinaLavoro({
   title = DEFAULT_TITLE,
   ctaLabel = DEFAULT_CTA_LABEL,
   backgroundImage,
+  children,
 }: HeroMedicinaLavoroProps = {}) {
   const scrollToContent = () => {
     const heroSection = document.querySelector('.hero-section-medicina');
@@ -57,6 +61,8 @@ export default function HeroMedicinaLavoro({
           <h1 className="hero-title">
             {title}
           </h1>
+
+          {children}
 
           <button onClick={scrollToContent} className="btn btn-white">
             {ctaLabel}

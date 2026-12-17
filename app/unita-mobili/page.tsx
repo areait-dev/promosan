@@ -1,5 +1,8 @@
 import HeroUnitaMobili from '../../components/Unita-mobili/HeroUnitaMobili';
 import Footer from '../../components/Footer/Footer';
+import ServiceHeroCta from '../../components/ServicePage/ServiceHeroCta';
+import ServiceQuoteSection from '../../components/ServicePage/ServiceQuoteSection';
+import MobileStickyBar from '../../components/ServicePage/MobileStickyBar';
 import VantaggiUnitaMobili from '../../components/Unita-mobili/VantaggiUnitaMobili';
 import CaratteristicheServizio from '../../components/Unita-mobili/CaratteristicheServizio';
 import { draftMode } from 'next/headers';
@@ -41,7 +44,9 @@ export default async function UnitaMobiliPage() {
         btn2Label={unita?.hero?.btn2_label || undefined}
         btn2Link={unita?.hero?.btn2_link || undefined}
         backgroundImage={heroBg}
-      />
+      >
+        <ServiceHeroCta />
+      </HeroUnitaMobili>
       <CaratteristicheServizio
         title={unita?.caratteristiche?.titolo || undefined}
         intro={unita?.caratteristiche?.intro || undefined}
@@ -51,7 +56,9 @@ export default async function UnitaMobiliPage() {
         subtitle={unita?.vantaggi?.sottotitolo || undefined}
         vantaggi={vantaggi.length ? vantaggi : undefined}
       />
+      <ServiceQuoteSection service="unita-mobili" formName="unita-mobili" />
       <Footer options={options} />
+      <MobileStickyBar />
     </main>
   );
 }

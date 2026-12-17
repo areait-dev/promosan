@@ -9,6 +9,9 @@ import SegreteriaOrganizzativa from '../../components/medicina-del-lavoro/Segret
 import RiunioneAllegatoSection from '../../components/medicina-del-lavoro/RiunioneAllegatoSection';
 import BenefitsSection from '../../components/medicina-del-lavoro/BenefitsSection';
 import CtaSection from '../../components/medicina-del-lavoro/CtaSection';
+import ServiceHeroCta from '../../components/ServicePage/ServiceHeroCta';
+import ServiceQuoteSection from '../../components/ServicePage/ServiceQuoteSection';
+import MobileStickyBar from '../../components/ServicePage/MobileStickyBar';
 import { draftMode } from 'next/headers';
 import {
   getGlobalOptions,
@@ -46,7 +49,9 @@ export default async function MedicinaDelLavoroPage() {
           title={medicina?.hero?.titolo || undefined}
           ctaLabel={medicina?.hero?.btn1_label || undefined}
           backgroundImage={heroBg}
-        />
+        >
+          <ServiceHeroCta />
+        </HeroMedicinaLavoro>
         <NominaMedicoSection />
         <ValutazioneRischiSection />
         <SopralluogoSection />
@@ -60,9 +65,11 @@ export default async function MedicinaDelLavoroPage() {
           title={medicina?.benefits?.titolo || undefined}
           benefits={benefits.length ? benefits : undefined}
         />
+        <ServiceQuoteSection service="medicina" formName="medicina-del-lavoro" />
         <CtaSection />
       </main>
       <Footer options={options} />
+      <MobileStickyBar />
     </>
   );
 }
