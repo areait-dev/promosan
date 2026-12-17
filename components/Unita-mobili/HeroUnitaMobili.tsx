@@ -6,8 +6,6 @@ import Image from 'next/image';
 export interface HeroUnitaMobiliProps {
   badge?: string;
   title?: string;
-  btn1Label?: string;
-  btn1Link?: string;
   btn2Label?: string;
   btn2Link?: string;
   backgroundImage?: string;
@@ -17,14 +15,10 @@ export interface HeroUnitaMobiliProps {
 
 const DEFAULT_BADGE = 'Unità mobili';
 const DEFAULT_TITLE = 'PORTIAMO LA MEDICINA DEL LAVORO DIRETTAMENTE DOVE LAVORI';
-const DEFAULT_BTN1_LABEL = 'Scopri i vantaggi';
-const DEFAULT_BTN1_LINK = '#vantaggi';
 
 export default function HeroUnitaMobili({
   badge = DEFAULT_BADGE,
   title = DEFAULT_TITLE,
-  btn1Label = DEFAULT_BTN1_LABEL,
-  btn1Link = DEFAULT_BTN1_LINK,
   backgroundImage = '/assets/img/camper5.png',
   children,
 }: HeroUnitaMobiliProps = {}) {
@@ -79,14 +73,8 @@ export default function HeroUnitaMobili({
           </h1>
 
           {/* CTA Buttons */}
-          <div className="mb-8 flex flex-row flex-wrap items-center justify-center gap-4">
+          <div className="mb-8 flex flex-row flex-nowrap items-center justify-center gap-3 sm:gap-4">
             {children}
-            <a
-              href={btn1Link}
-              className="inline-block rounded-2xl bg-accent px-7 py-3 font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-primary hover:shadow-2xl"
-            >
-              {btn1Label}
-            </a>
           </div>
 
           {/* Scroll Indicator */}

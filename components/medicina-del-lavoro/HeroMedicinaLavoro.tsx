@@ -66,14 +66,18 @@ export default function HeroMedicinaLavoro({
             style={{
               display: 'flex',
               flexDirection: 'row',
-              flexWrap: 'wrap',
+              flexWrap: 'nowrap',
               alignItems: 'center',
               justifyContent: 'center',
               gap: '1rem',
             }}
           >
             {children}
-            <button onClick={scrollToContent} className="btn btn-white">
+            <button
+              onClick={scrollToContent}
+              className="btn btn-white"
+              style={{ padding: '0.7rem clamp(0.8rem, 3vw, 1.6rem)', fontSize: 'clamp(0.78rem, 3.4vw, 0.95rem)' }}
+            >
               {ctaLabel}
             </button>
           </div>

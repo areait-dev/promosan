@@ -12,9 +12,10 @@ export default function ServiceHeroCta() {
         href={`#${QUOTE_FORM_ID}`}
         style={{
           display: 'inline-block',
-          padding: '0.7rem 1.6rem',
+          padding: '0.7rem clamp(0.8rem, 3vw, 1.6rem)',
+          textAlign: 'center',
           fontWeight: 700,
-          fontSize: '0.95rem',
+          fontSize: 'clamp(0.78rem, 3.4vw, 0.95rem)',
           backgroundColor: '#ffffff',
           borderRadius: '14px',
           color: '#2c5282',

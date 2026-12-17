@@ -39,8 +39,6 @@ export default async function UnitaMobiliPage() {
       <HeroUnitaMobili
         badge={unita?.hero?.badge || undefined}
         title={unita?.hero?.titolo || undefined}
-        btn1Label={unita?.hero?.btn1_label || undefined}
-        btn1Link={unita?.hero?.btn1_link || undefined}
         backgroundImage={heroBg}
       >
         <ServiceHeroCta />
