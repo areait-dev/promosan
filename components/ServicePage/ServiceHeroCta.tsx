@@ -1,4 +1,3 @@
-import { Phone } from 'lucide-react';
 import { T } from '@/components/Testi';
 
 export const SERVICE_PHONE_DISPLAY = '+39 0932-862613';
@@ -33,22 +32,6 @@ export default function ServiceHeroCta() {
         }}
       >
         <T k="service-cta.richiedi-preventivo">Richiedi preventivo</T>
-      </a>
-      <a
-        href={SERVICE_PHONE_HREF}
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          color: '#ffffff',
-          fontWeight: 700,
-          fontSize: '1.1rem',
-          textDecoration: 'none',
-          textShadow: '0 2px 10px rgba(0,0,0,0.3)',
-        }}
-      >
-        <Phone size={18} aria-hidden="true" />
-        {SERVICE_PHONE_DISPLAY}
       </a>
     </div>
   );

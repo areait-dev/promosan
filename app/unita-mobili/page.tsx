@@ -41,8 +41,6 @@ export default async function UnitaMobiliPage() {
         title={unita?.hero?.titolo || undefined}
         btn1Label={unita?.hero?.btn1_label || undefined}
         btn1Link={unita?.hero?.btn1_link || undefined}
-        btn2Label={unita?.hero?.btn2_label || undefined}
-        btn2Link={unita?.hero?.btn2_link || undefined}
         backgroundImage={heroBg}
       >
         <ServiceHeroCta />
