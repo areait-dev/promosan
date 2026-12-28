@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -21,6 +21,26 @@ export default function Navbar({
   const [isServiziOpen, setIsServiziOpen] = useState(false);
   const [isSearchOverlayOpen, setIsSearchOverlayOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  // Sottomenu "Servizi" desktop: il mouse resta gestito dal CSS (:hover), qui c'è
+  // lo stato per tastiera (servicesOpen), per aria-expanded (servicesHover) e per Esc.
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [servicesHover, setServicesHover] = useState(false);
+  const [servicesDismissed, setServicesDismissed] = useState(false);
+  const servicesBtnRef = useRef<HTMLButtonElement>(null);
+  const servicesExpanded = !servicesDismissed && (servicesOpen || servicesHover);
+
+  useEffect(() => {
+    if (!servicesExpanded) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const li = servicesBtnRef.current?.parentElement;
+      if (li?.contains(document.activeElement)) servicesBtnRef.current?.focus();
+      setServicesOpen(false);
+      setServicesDismissed(true);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [servicesExpanded]);
 
   const router = useRouter();
 
@@ -48,6 +68,7 @@ export default function Navbar({
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
     setIsServiziOpen(false);
+    setServicesOpen(false);
   };
 
   const handleSearch = (e: React.FormEvent) => {
@@ -98,12 +119,36 @@ export default function Navbar({
               </li>
 
               {/* Servizi Dropdown */}
-              <li className="relative group">
-                <button className="nav-pill flex items-center gap-1">
+              <li
+                className={`relative group ${servicesOpen ? 'is-open' : ''} ${servicesDismissed ? 'is-dismissed' : ''}`}
+                onMouseEnter={() => setServicesHover(true)}
+                onMouseLeave={() => {
+                  setServicesHover(false);
+                  setServicesDismissed(false);
+                }}
+                onBlur={(e) => {
+                  if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+                  setServicesOpen(false);
+                  setServicesDismissed(false);
+                }}
+              >
+                <button
+                  ref={servicesBtnRef}
+                  type="button"
+                  className="nav-pill flex items-center gap-1"
+                  aria-expanded={servicesExpanded}
+                  aria-controls="menu-servizi"
+                  onClick={(e) => {
+                    // detail === 0: attivato con Invio o Spazio; il clic del mouse non cambia nulla.
+                    if (e.detail !== 0) return;
+                    setServicesOpen(!servicesExpanded);
+                    setServicesDismissed(servicesExpanded);
+                  }}
+                >
                   <span><T k="navbar.servizi">Servizi</T></span>
                   <ChevronDown className="h-3 w-3 transition-transform duration-300 group-hover:rotate-180" />
                 </button>
-                <div className="dropdown-menu">
+                <div id="menu-servizi" className="dropdown-menu">
                   <Link
                     href="/medicina-del-lavoro"
                     className="dropdown-item"
