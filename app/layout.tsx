@@ -118,8 +118,11 @@ export default async function RootLayout({
         <TestiProvider testi={testi}>
           <PreviewBanner />
           <ScrollRevealProvider />
+          <a href="#contenuto" className="skip-link">Salta al contenuto</a>
           <Navbar areaRiservataUrl={areaRiservataUrl} />
-          {children}
+          <div id="contenuto" tabIndex={-1}>
+            {children}
+          </div>
           <BackToTop />
           <CookieBanner />
           <MetaPixel />
