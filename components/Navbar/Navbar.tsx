@@ -158,7 +158,11 @@ export default function Navbar({
               per evitare l'overlap tra menu/search/CTA in quella fascia. */}
           <div className="navbar-actions hidden lg:flex gap-3 2xl:gap-6 items-center">
             <form onSubmit={handleSearch} className="search-form hidden 2xl:flex">
+              <label htmlFor="search-desktop" className="sr-only">
+                {t("navbar.cerca-nel-sito", "Cerca nel sito...")}
+              </label>
               <input
+                id="search-desktop"
                 type="text"
                 placeholder="Cerca..."
                 value={searchQuery}
@@ -293,7 +297,11 @@ export default function Navbar({
             <div className="px-4 py-3">
               <form onSubmit={handleSearch} className="relative">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <label htmlFor="search-mobile" className="sr-only">
+                  {t("navbar.cerca-nel-sito", "Cerca nel sito...")}
+                </label>
                 <input
+                  id="search-mobile"
                   type="text"
                   placeholder={t("navbar.cerca-nel-sito", "Cerca nel sito...")}
                   value={searchQuery}
@@ -335,7 +343,11 @@ export default function Navbar({
             onClick={(e) => e.stopPropagation()}
           >
             <Search className="h-4 w-4 text-gray-400" />
+            <label htmlFor="search-overlay" className="sr-only">
+              {t("navbar.cerca-nel-sito", "Cerca nel sito...")}
+            </label>
             <input
+              id="search-overlay"
               type="text"
               autoFocus
               placeholder={t("navbar.cerca-nel-sito", "Cerca nel sito...")}

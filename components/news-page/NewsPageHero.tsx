@@ -67,7 +67,11 @@ export default function NewsPageHero({ searchQuery, onSearchChange }: NewsPageHe
               width: '100%',
               maxWidth: '600px'
             }}>
+              <label htmlFor="news-search" className="sr-only">
+                {t("news-page-hero.cerca-articoli-normative-aggiornamenti", "Cerca articoli, normative, aggiornamenti...")}
+              </label>
               <input
+                id="news-search"
                 type="text"
                 placeholder={t("news-page-hero.cerca-articoli-normative-aggiornamenti", "Cerca articoli, normative, aggiornamenti...")}
                 value={searchQuery}

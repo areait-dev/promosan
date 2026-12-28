@@ -1,7 +1,7 @@
 // src/components/contatti/ContattiForm.tsx
 'use client';
 
-import React, { useRef, useState, FormEvent, ChangeEvent } from 'react';
+import React, { useId, useRef, useState, FormEvent, ChangeEvent } from 'react';
 import {
   Send,
   User,
@@ -58,6 +58,8 @@ export default function ContattiForm({
   const t = useT();
   const isShort = variant === 'short';
   const submitting = useRef(false);
+  // Prefisso univoco per gli id: collega ogni <label> al suo campo.
+  const uid = useId();
   const [formData, setFormData] = useState<FormData>({
     nome: '',
     email: '',
@@ -285,7 +287,7 @@ export default function ContattiForm({
           }}>
             {/* Nome */}
             <div>
-              <label style={{
+              <label htmlFor={`${uid}-nome`} style={{
                 display: 'block',
                 marginBottom: '0.5rem',
                 fontSize: '0.75rem',
@@ -299,6 +301,8 @@ export default function ContattiForm({
               </label>
               <input 
                 type="text" 
+                id={`${uid}-nome`}
+                aria-required="true"
                 name="nome"
                 value={formData.nome}
                 onChange={handleChange}
@@ -321,7 +325,7 @@ export default function ContattiForm({
             {/* Email */}
             {!isShort && (
             <div>
-              <label style={{
+              <label htmlFor={`${uid}-email`} style={{
                 display: 'block',
                 marginBottom: '0.5rem',
                 fontSize: '0.75rem',
@@ -335,6 +339,8 @@ export default function ContattiForm({
               </label>
               <input 
                 type="email" 
+                id={`${uid}-email`}
+                aria-required="true"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
@@ -357,7 +363,7 @@ export default function ContattiForm({
 
             {/* Azienda */}
             <div>
-              <label style={{
+              <label htmlFor={`${uid}-azienda`} style={{
                 display: 'block',
                 marginBottom: '0.5rem',
                 fontSize: '0.75rem',
@@ -371,6 +377,7 @@ export default function ContattiForm({
               </label>
               <input 
                 type="text" 
+                id={`${uid}-azienda`}
                 name="azienda"
                 value={formData.azienda}
                 onChange={handleChange}
@@ -392,7 +399,7 @@ export default function ContattiForm({
             {/* Partita IVA */}
             {!isShort && (
             <div>
-              <label style={{
+              <label htmlFor={`${uid}-partitaIva`} style={{
                 display: 'block',
                 marginBottom: '0.5rem',
                 fontSize: '0.75rem',
@@ -406,6 +413,7 @@ export default function ContattiForm({
               </label>
               <input
                 type="text"
+                id={`${uid}-partitaIva`}
                 name="partitaIva"
                 value={formData.partitaIva}
                 onChange={handleChange}
@@ -436,7 +444,7 @@ export default function ContattiForm({
 
             {/* Telefono */}
             <div>
-              <label style={{
+              <label htmlFor={`${uid}-telefono`} style={{
                 display: 'block',
                 marginBottom: '0.5rem',
                 fontSize: '0.75rem',
@@ -450,6 +458,8 @@ export default function ContattiForm({
               </label>
               <input 
                 type={isShort ? 'text' : 'tel'}
+                id={`${uid}-telefono`}
+                aria-required="true"
                 name={isShort ? 'contatto' : 'telefono'}
                 value={isShort ? formData.contatto : formData.telefono}
                 onChange={handleChange}
@@ -473,7 +483,7 @@ export default function ContattiForm({
             {/* Servizio */}
             {!isShort && (
             <div>
-              <label htmlFor="servizio" style={{
+              <label htmlFor={`${uid}-servizio`} style={{
                 display: 'block',
                 marginBottom: '0.5rem',
                 fontSize: '0.75rem',
@@ -486,10 +496,11 @@ export default function ContattiForm({
                 <T k="contatti-form.servizio-di-interesse">Servizio di interesse *</T>
               </label>
               <select
-                id="servizio"
+                id={`${uid}-servizio`}
                 name="servizio"
                 value={formData.servizio}
                 onChange={handleChange}
+                aria-required="true"
                 required 
                 className="form-input-field"
                 style={{
@@ -516,7 +527,7 @@ export default function ContattiForm({
 
             {/* Dipendenti */}
             <div>
-              <label htmlFor="dipendenti" style={{
+              <label htmlFor={`${uid}-dipendenti`} style={{
                 display: 'block',
                 marginBottom: '0.5rem',
                 fontSize: '0.75rem',
@@ -529,7 +540,7 @@ export default function ContattiForm({
                 <T k="contatti-form.numero-dipendenti">Numero dipendenti</T>
               </label>
               <select
-                id="dipendenti"
+                id={`${uid}-dipendenti`}
                 name="dipendenti"
                 value={formData.dipendenti}
                 onChange={handleChange}
@@ -557,7 +568,7 @@ export default function ContattiForm({
             {/* Messaggio - occupa 2 colonne su desktop, 1 su mobile */}
             {!isShort && (
             <div style={{ gridColumn: 'span 2' }}>
-              <label style={{
+              <label htmlFor={`${uid}-messaggio`} style={{
                 display: 'block',
                 marginBottom: '0.5rem',
                 fontSize: '0.75rem',
@@ -570,6 +581,7 @@ export default function ContattiForm({
                 <T k="contatti-form.messaggio-facoltativo">Messaggio (facoltativo)</T>
               </label>
               <textarea 
+                id={`${uid}-messaggio`}
                 name="messaggio"
                 value={formData.messaggio}
                 onChange={handleChange}
@@ -609,7 +621,7 @@ export default function ContattiForm({
             borderTop: '1px solid #f1f5f9',
             marginBottom: '1.25rem'
           }}>
-            <label style={{ 
+            <label htmlFor={`${uid}-privacy`} style={{ 
               display: 'flex', 
               gap: '0.75rem', 
               alignItems: 'flex-start',
@@ -618,9 +630,11 @@ export default function ContattiForm({
             }}>
               <input 
                 type="checkbox" 
+                id={`${uid}-privacy`}
                 name="privacy"
                 checked={formData.privacy}
                 onChange={handleChange}
+                aria-required="true"
                 required 
                 style={{
                   marginTop: '0.25rem',

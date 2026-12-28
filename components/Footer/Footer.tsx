@@ -188,8 +188,13 @@ export default function Footer({ options, tagline = 'Consulenza specializzata pe
               className="footer-newsletter-form"
             >
               <div className="footer-newsletter-input-wrapper">
+                <label htmlFor="newsletter-email" className="sr-only">
+                  {t("footer.la-tua-email", "La tua email")}
+                </label>
                 <input
+                  id="newsletter-email"
                   type="email"
+                  aria-required="true"
                   placeholder={t("footer.la-tua-email", "La tua email")}
                   required
                   value={email}
