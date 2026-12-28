@@ -70,7 +70,7 @@ export default function Navbar({
   }, [isSearchOverlayOpen]);
 
   return (
-    <header className="bg-primary sticky top-0 z-50 w-full shadow-xl">
+    <header className="site-header bg-primary sticky top-0 z-50 w-full shadow-xl">
       <div className="container">
         <div className="navbar-inner flex justify-between items-center h-[100px] lg:h-20">
           {/* Logo a sinistra */}

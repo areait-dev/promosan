@@ -3079,6 +3079,20 @@ header li button,
   outline-offset: 2px;
 }
 
+/* Focus da tastiera nell'intestazione (WCAG 2.4.7 / 1.4.11): bianco sul blu,
+   scuro nei pannelli chiari. !important perché diversi campi hanno outline: none. */
+.site-header :focus-visible {
+  outline: 2px solid var(--color-white) !important;
+  outline-offset: 2px;
+}
+
+.site-header .dropdown-menu :focus-visible,
+.site-header .fixed.inset-x-4.top-28 :focus-visible,
+.site-header .fixed.inset-x-4.top-28 form input:focus-visible,
+.site-header .search-overlay-panel :focus-visible {
+  outline: 2px solid var(--color-dark) !important;
+}
+
 /* MEDICINA DEL LAVORO */
 /* Hero Medicina del Lavoro */
 .hero-section-medicina {
