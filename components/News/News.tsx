@@ -207,7 +207,7 @@ export default function News({
               ref={carouselRef}
               className="carousel-track"
             >
-              {newsList.map((item) => {
+              {newsList.map((item, index) => {
                 const { day, month } = parseDate(item.date);
                 const primaryCategory = item.categories[0] ?? 'normativa';
                 const tagLabel = CATEGORY_LABELS[primaryCategory] ?? primaryCategory;
@@ -230,6 +230,8 @@ export default function News({
                   <div
                     key={item.id}
                     className="news-card"
+                    // Le slide fuori vista non ricevono focus e non vengono lette.
+                    inert={index < currentIndex || index >= currentIndex + itemsPerView}
                   >
                     <Link
                       href={`/news/${item.slug ?? item.id}`}

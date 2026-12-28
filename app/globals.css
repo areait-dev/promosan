@@ -1782,6 +1782,8 @@ header li button,
 /* ========== NEWS CAROUSEL ========== */
 .carousel-wrapper {
   overflow: hidden;
+  /* clip: nessuno scorrimento possibile, nemmeno da focus o "trova nella pagina" */
+  overflow: clip;
   margin: 0 calc(var(--space-sm) * -1);
   padding: var(--space-sm);
 }
@@ -3845,4 +3847,8 @@ header li button,
     flex: 1;
     text-align: center;
   }
+}
+/* Carosello "Altre news": il contenitore non deve scorrere quando cambia il focus. */
+.news-swiper.swiper {
+  overflow: clip;
 }
