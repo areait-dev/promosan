@@ -78,7 +78,7 @@ export default function RicercaClient({ initialQuery, news, options }: RicercaCl
     <main className="w-full overflow-x-hidden">
 
       {/* Hero ricerca */}
-      <section className="w-full bg-gradient-to-br from-[#1e3a5f] via-primary to-secondary text-white pt-28 pb-20">
+      <section className="w-full bg-gradient-to-br from-[#1e3a5f] via-primary to-[#2b6cb0] text-white pt-28 pb-20">
         <div className="w-full max-w-3xl mx-auto px-6 text-center">
           <div className="inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-2 text-sm font-medium mb-6">
             <Search className="h-4 w-4" />

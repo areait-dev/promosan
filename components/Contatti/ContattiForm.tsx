@@ -688,7 +688,7 @@ export default function ContattiForm({
             style={{
               width: '100%',
               padding: '0.7rem 1.6rem',
-              background: 'linear-gradient(135deg, #2c5282, #4299e1)',
+              background: 'linear-gradient(135deg, #2c5282, #2b6cb0)',
               color: '#ffffff',
               border: 'none',
               borderRadius: '14px',

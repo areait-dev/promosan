@@ -16,9 +16,9 @@ const getCategoryLabel = (cat) =>
 const getCategoryColor = (cat) =>
 ({
   normativa: '#1a56db',
-  servizi: '#0e9f6e',
+  servizi: '#047857',
   eventi: '#7e3af2',
-  innovazione: '#d97706',
+  innovazione: '#b45309',
   welfare: '#e11d48',
 }[cat] ?? '#1a56db');
 

@@ -69,7 +69,7 @@ export default function HeroWelfare({
           justifyContent: 'center',
           background: backgroundImage
             ? undefined
-            : 'linear-gradient(135deg, #1a3650 0%, #2c5282 50%, #4299e1 100%)',
+            : 'linear-gradient(135deg, #1a3650 0%, #2c5282 50%, #2b6cb0 100%)',
           overflow: 'hidden',
           padding: '4rem 1rem'
         }}

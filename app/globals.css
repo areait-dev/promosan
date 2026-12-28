@@ -779,7 +779,7 @@ header li button,
 /* Area Riservata mobile */
 .fixed.inset-x-4.top-28 .px-4.py-2 a,
 .fixed.inset-x-4.top-28 .mobile-cta-btn {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)) !important;
+  background: linear-gradient(135deg, var(--color-primary), #2b6cb0) !important;
   color: white !important;
   display: flex !important;
   align-items: center !important;
@@ -1938,7 +1938,7 @@ header li button,
 }
 
 .news-card-link:hover .news-card-link-text {
-  color: var(--color-secondary);
+  color: #2b6cb0;
   gap: 0.75rem;
 }
 
@@ -2689,7 +2689,7 @@ header li button,
   max-width: 800px;
   margin: 0 auto;
   padding: 30px;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  background: linear-gradient(135deg, var(--color-primary), #2b6cb0);
   color: var(--color-white);
   border-radius: var(--border-radius-lg);
   transition: var(--transition-base);
@@ -2865,7 +2865,7 @@ header li button,
 
 .footer-newsletter-btn {
   padding: var(--space-sm) var(--space-lg);
-  background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+  background: linear-gradient(to right, var(--color-primary), #2b6cb0);
   border: none;
   border-radius: var(--border-radius-md);
   color: var(--color-white);
@@ -3149,7 +3149,7 @@ header li button,
 /* MEDICINA DEL LAVORO */
 /* Hero Medicina del Lavoro */
 .hero-section-medicina {
-  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  background: linear-gradient(90deg, var(--color-primary) 0%, #2b6cb0 100%);
   color: var(--color-white);
   min-height: 80vh !important;
   min-height: 80svh !important;

@@ -147,7 +147,7 @@ export default function VantaggiUnitaMobili({
                   flexDirection: 'column',
                   transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
                   background: vantaggio.isCentral 
-                    ? 'linear-gradient(135deg, #2c5282, #4299e1)' 
+                    ? 'linear-gradient(135deg, #2c5282, #2b6cb0)' 
                     : '#ffffff',
                   color: vantaggio.isCentral ? '#ffffff' : '#1f2937',
                   transform: vantaggio.isCentral ? 'scale(1.05)' : 'scale(1)',
@@ -169,7 +169,7 @@ export default function VantaggiUnitaMobili({
                     borderRadius: '0.75rem',
                     background: vantaggio.isCentral 
                       ? 'rgba(255, 255, 255, 0.2)' 
-                      : 'linear-gradient(135deg, #2c5282, #4299e1)',
+                      : 'linear-gradient(135deg, #2c5282, #2b6cb0)',
                     color: '#ffffff',
                     transition: 'all 0.3s ease',
                     animation: `gentlePulse 2s ease-in-out ${index * 0.2}s infinite`

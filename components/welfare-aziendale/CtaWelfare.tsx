@@ -27,7 +27,7 @@ export default function CtaWelfare() {
         position: 'relative',
         overflow: 'hidden',
         padding: '5rem 0',
-        background: 'linear-gradient(to right, #2c5282, #4299e1)'
+        background: 'linear-gradient(to right, #2c5282, #2b6cb0)'
       }}
     >
       {/* Pattern decorativo */}

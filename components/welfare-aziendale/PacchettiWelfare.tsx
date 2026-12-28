@@ -201,7 +201,7 @@ export default function PacchettiWelfare({ items }: PacchettiWelfareProps = {}) 
                 flexDirection: 'column',
                 padding: '2rem 1.75rem',
                 background: pacchetto.bgClass === 'gradient' 
-                  ? 'linear-gradient(to bottom, #2c5282, #4299e1)' 
+                  ? 'linear-gradient(to bottom, #2c5282, #2b6cb0)' 
                   : '#ffffff',
                 borderRadius: '1.5rem',
                 border: pacchetto.bgClass === 'white' ? '2px solid #f3f4f6' : 'none',
@@ -275,9 +275,10 @@ export default function PacchettiWelfare({ items }: PacchettiWelfareProps = {}) 
                     style={{ 
                       marginBottom: idx < pacchetto.features.length - 1 ? '0.75rem' : '0',
                       color: pacchetto.bgClass === 'gradient' 
-                        ? feature.included ? '#ffffff' : 'rgba(255,255,255,0.4)'
-                        : feature.included ? '#374151' : '#9ca3af',
-                      opacity: feature.included ? 1 : 0.5,
+                        ? feature.included ? '#ffffff' : '#edf2f7'
+                        : feature.included ? '#374151' : '#6b7280',
+                      // barrate: restano distinguibili senza affidarsi a un colore sbiadito
+                      textDecoration: feature.included ? 'none' : 'line-through',
                       fontSize: 'clamp(0.85rem, 2.5vw, 0.95rem)'
                     }}
                   >

@@ -408,7 +408,7 @@ export default function Navbar({
                 href={areaRiservataUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary px-4 py-3 font-medium text-white"
+                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-[#2b6cb0] px-4 py-3 font-medium text-white"
                 onClick={closeMobileMenu}
               >
                 <Lock className="h-4 w-4" />

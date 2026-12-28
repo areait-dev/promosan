@@ -472,7 +472,7 @@ export default function News({
         }
 
         .news-card-link:hover .news-card-title {
-          color: var(--color-secondary) !important;
+          color: #2b6cb0 !important;
         }
 
         .news-card-excerpt {
@@ -514,7 +514,7 @@ export default function News({
         }
 
         .news-card-link:hover .news-card-link-text {
-          color: var(--color-secondary) !important;
+          color: #2b6cb0 !important;
           gap: 7px;
         }
 

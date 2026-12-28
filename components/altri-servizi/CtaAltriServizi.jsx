@@ -4,7 +4,7 @@ import { T } from "@/components/Testi";
 
 const CtaAltriServizi = () => {
   return (
-    <section className="py-16 bg-gradient-to-r from-[#2c5282] to-[#4299e1]">
+    <section className="py-16 bg-gradient-to-r from-[#2c5282] to-[#2b6cb0]">
       <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
         <div className="text-center text-white">
           <h2 className="mb-6 text-3xl font-bold md:text-3xl">
