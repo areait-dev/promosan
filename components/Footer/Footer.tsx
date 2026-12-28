@@ -405,7 +405,7 @@ export default function Footer({ options, tagline = 'Consulenza specializzata pe
 
         .footer-newsletter-text {
           flex: 1;
-          min-width: 250px;
+          min-width: min(250px, 100%);
         }
 
         .footer-newsletter-text h3 {
@@ -427,7 +427,7 @@ export default function Footer({ options, tagline = 'Consulenza specializzata pe
           align-items: center;
           gap: 16px;
           flex: 1.2;
-          min-width: 300px;
+          min-width: min(300px, 100%);
         }
 
         .footer-newsletter-input-wrapper {
