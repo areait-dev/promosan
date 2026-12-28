@@ -190,7 +190,7 @@ export default function HeroWelfare({
                 fontSize: 'var(--text-sm)',
                 fontWeight: '600',
                 color: '#ffffff',
-                background: '#4299e1',
+                background: '#2b6cb0',
                 borderRadius: '14px',
                 border: 'none',
                 cursor: 'pointer',
@@ -206,7 +206,7 @@ export default function HeroWelfare({
                 e.currentTarget.style.boxShadow = '0 20px 25px -5px rgba(0, 0, 0, 0.3)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = '#4299e1';
+                e.currentTarget.style.background = '#2b6cb0';
                 e.currentTarget.style.color = '#ffffff';
                 e.currentTarget.style.transform = 'translateY(0)';
                 e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.2)';

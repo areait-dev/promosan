@@ -68,7 +68,7 @@ export default function NominaMedicoSection() {
           {/* Card 2 - SOLO COORDINATO */}
           <Card 
             badgeText="Flessibile"
-            badgeColor="#4299e1"
+            badgeColor="#2b6cb0"
             title={t("nomina-medico-section.solo-coordinato", "SOLO COORDINATO")}
             description={t("nomina-medico-section.il-servizio-si-concentra-sull-attivita", "Il servizio si concentra sull'attività operativa di sorveglianza sanitaria, perfetto per aziende che hanno già una struttura di coordinamento definita o che necessitano di supporto specialistico su specifiche sedi o reparti.")}
             recommendation={t("nomina-medico-section.aziende-con-team-rspp-interno-realta", "Aziende con team RSPP interno, realtà che hanno già strutture di coordinamento")}
