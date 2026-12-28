@@ -667,7 +667,6 @@ header li button,
 .search-input:focus {
   background-color: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.5);
-  outline: none;
 }
 
 /* Hamburger menu */
@@ -839,7 +838,6 @@ header li button,
   color: var(--color-gray-800) !important;
   font-size: var(--text-base) !important;
   transition: border-color 0.2s ease, background-color 0.2s ease !important;
-  outline: none !important;
   box-shadow: none !important;
 }
 
@@ -852,13 +850,11 @@ header li button,
 .fixed.inset-x-4.top-28 form input:focus {
   background-color: var(--color-white) !important;
   border-color: var(--color-primary) !important;
-  outline: none !important;
 }
 
 .fixed.inset-x-4.top-28 form input,
-.fixed.inset-x-4.top-28 form input:focus,
+.fixed.inset-x-4.top-28 form input:focus:not(:focus-visible),
 .fixed.inset-x-4.top-28 form input:hover {
-  outline: none !important;
   box-shadow: none !important;
 }
 
@@ -916,7 +912,6 @@ header li button,
 .search-overlay-input {
   flex: 1;
   border: none;
-  outline: none;
   font-size: var(--text-lg);
   color: var(--color-gray-800);
   background: transparent;
@@ -1350,7 +1345,6 @@ header li button,
   font-weight: 700;
   font-size: var(--text-base);
   border: none;
-  outline: none;
   border-radius: 0;
   cursor: pointer;
   transition: var(--transition-base);
@@ -2185,7 +2179,6 @@ header li button,
   flex: 1;
   padding: var(--space-md) var(--space-2xl);
   border: none;
-  outline: none;
   border-radius: 0;
   font-weight: 700;
   font-size: var(--text-base);
@@ -2857,7 +2850,6 @@ header li button,
 }
 
 .footer-newsletter-input:focus {
-  outline: none;
   border-color: rgba(255, 255, 255, 0.4);
   background: rgba(255, 255, 255, 0.15);
 }
@@ -3092,13 +3084,56 @@ header li button,
   }
 }
 
+/* Focus da tastiera a due toni: contorno scuro dentro un alone bianco, così almeno
+   uno dei due ha 3:1 su qualsiasi sfondo (bianco, blu, footer scuro, foto).
+   !important perché diversi elementi hanno ombre o stili in linea. */
 *:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-dark) !important;
   outline-offset: 2px;
 }
 
+/* L'alone bianco deve vincere anche sulle ombre dichiarate dai componenti con !important.
+   Nell'intestazione non serve: lì il colore del contorno dipende dallo sfondo. */
+*:focus-visible:focus-visible:not(.site-header *) {
+  box-shadow: 0 0 0 6px var(--color-white) !important;
+}
+
+/* Card news: il link riempie una card con overflow hidden, che ritaglierebbe
+   il contorno. L'indicatore si disegna all'interno, sopra la foto. */
+.news-card-link {
+  position: relative;
+}
+
+.news-card-link:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border: 3px solid var(--color-dark);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 3px var(--color-white);
+  pointer-events: none;
+}
+
+/* Frecce dello slider fotografico: visibili anche quando hanno il focus. */
+.slider-modern button:focus-visible {
+  opacity: 1 !important;
+}
+
+/* Mappe: il focus entra nell'iframe, l'indicatore va sul contenitore. */
+.map-container:focus-within {
+  outline: 3px solid var(--color-dark);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--color-white) !important;
+}
+
+.cookie-toggle input:focus-visible + .cookie-toggle-track {
+  outline: 2px solid var(--color-dark);
+  box-shadow: 0 0 0 6px var(--color-white);
+}
+
 /* Focus da tastiera nell'intestazione (WCAG 2.4.7 / 1.4.11): bianco sul blu,
-   scuro nei pannelli chiari. !important perché diversi campi hanno outline: none. */
+   scuro nei pannelli chiari. !important per prevalere sugli stili dei singoli campi. */
 .site-header :focus-visible {
   outline: 2px solid var(--color-white) !important;
   outline-offset: 2px;
@@ -3786,11 +3821,6 @@ header li button,
   background: var(--color-accent-light);
   opacity: 0.6;
   cursor: default;
-}
-
-.cookie-toggle input:focus-visible + .cookie-toggle-track {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
 }
 
 .cookie-banner-actions {

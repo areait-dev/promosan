@@ -163,7 +163,6 @@ export default function MissionVision({
           font-weight: 700;
           font-size: 14px;
           border: none;
-          outline: none;
           border-radius: 6px;
           cursor: pointer;
           transition: all 0.2s ease;

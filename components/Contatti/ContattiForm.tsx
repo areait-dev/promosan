@@ -316,7 +316,6 @@ export default function ContattiForm({
                   borderRadius: '8px',
                   fontSize: '0.95rem',
                   color: '#334155',
-                  outline: 'none',
                   transition: 'all 0.2s ease'
                 }}
               />
@@ -354,7 +353,6 @@ export default function ContattiForm({
                   borderRadius: '8px',
                   fontSize: '0.95rem',
                   color: '#334155',
-                  outline: 'none',
                   transition: 'all 0.2s ease'
                 }}
               />
@@ -390,7 +388,6 @@ export default function ContattiForm({
                   borderRadius: '8px',
                   fontSize: '0.95rem',
                   color: '#334155',
-                  outline: 'none',
                   transition: 'all 0.2s ease'
                 }}
               />
@@ -430,7 +427,6 @@ export default function ContattiForm({
                   borderRadius: '8px',
                   fontSize: '0.95rem',
                   color: '#334155',
-                  outline: 'none',
                   transition: 'all 0.2s ease'
                 }}
               />
@@ -474,7 +470,6 @@ export default function ContattiForm({
                   borderRadius: '8px',
                   fontSize: '0.95rem',
                   color: '#334155',
-                  outline: 'none',
                   transition: 'all 0.2s ease'
                 }}
               />
@@ -510,7 +505,6 @@ export default function ContattiForm({
                   borderRadius: '8px',
                   fontSize: '0.95rem',
                   color: '#334155',
-                  outline: 'none',
                   background: '#ffffff',
                   transition: 'all 0.2s ease'
                 }}
@@ -552,7 +546,6 @@ export default function ContattiForm({
                   borderRadius: '8px',
                   fontSize: '0.95rem',
                   color: '#334155',
-                  outline: 'none',
                   background: '#ffffff',
                   transition: 'all 0.2s ease'
                 }}
@@ -595,7 +588,6 @@ export default function ContattiForm({
                   borderRadius: '8px',
                   fontSize: '0.95rem',
                   color: '#334155',
-                  outline: 'none',
                   transition: 'all 0.2s ease',
                   resize: 'vertical'
                 }}

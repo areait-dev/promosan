@@ -131,7 +131,7 @@ export default function Navbar({
         <div className="navbar-inner flex justify-between items-center h-[100px] lg:h-20">
           {/* Logo a sinistra */}
           <div className="flex-shrink-0">
-            <Link href="/" onClick={closeMobileMenu}>
+            <Link href="/" className="block" onClick={closeMobileMenu}>
               <Image
                 src={logoUrl}
                 alt="PromoSan Logo"

@@ -83,8 +83,7 @@ export default function NewsPageHero({ searchQuery, onSearchChange }: NewsPageHe
                   background: '#ffffff',
                   border: 'none',
                   borderRadius: '0.75rem',
-                  fontSize: '1rem',
-                  outline: 'none'
+                  fontSize: '1rem'
                 }}
                 onFocus={(e) => {
                   e.currentTarget.style.boxShadow = '0 0 0 2px rgba(255,255,255,0.3)';

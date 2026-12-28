@@ -55,7 +55,6 @@ const SediToggle = ({ sedeAttiva, setSedeAttiva }: SediToggleProps) => {
         .sedi-toggle-btn {
           padding: 10px 36px;
           border: none;
-          outline: none;
           border-radius: 6px;
           font-weight: 700;
           font-size: 0.85rem;
