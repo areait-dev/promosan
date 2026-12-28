@@ -28,11 +28,12 @@ const BackToTop = () => {
   return (
     <button
       onClick={scrollToTop}
+      aria-label="Torna all'inizio della pagina"
       className={`fixed right-8 bottom-8 w-12 h-12 flex items-center justify-center text-white rounded-full shadow-lg transition bg-primary hover:bg-blue-700 z-50 ${
         isVisible ? 'flex' : 'hidden'
       }`}
     >
-      <ArrowUp className="h-4 w-4" />
+      <ArrowUp className="h-4 w-4" aria-hidden="true" />
     </button>
   );
 };
