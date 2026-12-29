@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay } from 'swiper/modules';
 import Link from 'next/link';
@@ -8,6 +8,8 @@ import { Clock, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import { T } from "@/components/Testi";
+import PauseButton from "@/components/Carousel/PauseButton";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 const CATEGORY_LABELS = {
   normativa: 'Normativa',
@@ -46,6 +48,17 @@ const hideOffscreenSlides = (swiper) => {
 
 const News1Related = ({ relatedNews }) => {
   const swiperRef = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const stopped = paused || reducedMotion;
+  // Se le card ci stanno tutte non scorre nulla: niente pulsante di pausa.
+  const [locked, setLocked] = useState(false);
+
+  useEffect(() => {
+    const autoplay = swiperRef.current?.autoplay;
+    if (stopped) autoplay?.stop();
+    else autoplay?.start();
+  }, [stopped]);
 
   return (
     <section className="section-news" style={{ padding: '4rem 0' }}>
@@ -67,7 +80,7 @@ const News1Related = ({ relatedNews }) => {
           if (e.target.matches(':focus-visible')) swiperRef.current?.autoplay?.stop();
         }}
         onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) swiperRef.current?.autoplay?.start();
+          if (!stopped && !e.currentTarget.contains(e.relatedTarget)) swiperRef.current?.autoplay?.start();
         }}
       >
         <Swiper
@@ -79,8 +92,14 @@ const News1Related = ({ relatedNews }) => {
           onBeforeInit={(swiper) => {
             swiperRef.current = swiper;
           }}
-          onAfterInit={hideOffscreenSlides}
+          onAfterInit={(swiper) => {
+            hideOffscreenSlides(swiper);
+            setLocked(swiper.isLocked);
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) swiper.autoplay?.stop();
+          }}
           onSlideChange={hideOffscreenSlides}
+          onLock={() => setLocked(true)}
+          onUnlock={() => setLocked(false)}
           onBreakpoint={hideOffscreenSlides}
           onResize={hideOffscreenSlides}
           breakpoints={{
@@ -156,6 +175,7 @@ const News1Related = ({ relatedNews }) => {
             );
           })}
         </Swiper>
+        {!reducedMotion && !locked && <PauseButton paused={paused} onToggle={() => setPaused((v) => !v)} />}
 
         {/* CONTROLLI CAROSELLO */}
         <div className="carousel-controls" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '20px', marginTop: '30px' }}>
