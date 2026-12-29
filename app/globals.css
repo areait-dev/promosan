@@ -3904,3 +3904,32 @@ header li button,
 #contenuto:focus-visible {
   outline-offset: -4px;
 }
+
+/* Banner cookie: contrasti (testo 4,5:1, interruttori spenti 3:1). */
+.cookie-btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), #2b6cb0);
+}
+
+.cookie-banner-text a:hover {
+  color: var(--color-dark);
+}
+
+.cookie-toggle input:not(:checked):not(:disabled) + .cookie-toggle-track {
+  background: var(--color-gray-500);
+}
+
+/* Con il banner aperto la pagina scorre oltre il banner; resta sempre una fascia
+   libera sotto l'intestazione anche quando il banner è molto alto. */
+html:has(.cookie-banner) {
+  scroll-padding-bottom: min(var(--cookie-banner-height, 0px), calc(100vh - 180px));
+}
+
+html:has(.cookie-banner) body {
+  padding-bottom: var(--cookie-banner-height, 0px);
+}
+
+/* "Torna in cima" sopra il banner, non sotto. */
+body:has(.cookie-banner) .fixed.bottom-8 {
+  bottom: min(calc(var(--cookie-banner-height, 0px) + 1rem), calc(100vh - 180px)) !important;
+  z-index: 10000;
+}

@@ -119,12 +119,13 @@ export default async function RootLayout({
           <PreviewBanner />
           <ScrollRevealProvider />
           <a href="#contenuto" className="skip-link">Salta al contenuto</a>
+          {/* Prima nel DOM: da tastiera il banner si raggiunge subito (la posizione a schermo è fissa) */}
+          <CookieBanner />
           <Navbar areaRiservataUrl={areaRiservataUrl} />
           <div id="contenuto" tabIndex={-1}>
             {children}
           </div>
           <BackToTop />
-          <CookieBanner />
           <MetaPixel />
           <ContactClickTracker />
         </TestiProvider>

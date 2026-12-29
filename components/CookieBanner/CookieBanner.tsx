@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Cookie } from 'lucide-react';
 import { T } from "@/components/Testi";
@@ -46,6 +46,14 @@ export default function CookieBanner() {
   const [showPanel, setShowPanel] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
+  // Solo gestione del focus, nessun effetto sul consenso.
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const firstToggleRef = useRef<HTMLInputElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const restoreFocus = () => {
+    openerRef.current?.focus();
+    openerRef.current = null;
+  };
 
   useEffect(() => {
     let stored: string | null = null;
@@ -66,8 +74,10 @@ export default function CookieBanner() {
       setVisible(true);
     }
     window.openCookiePreferences = () => {
+      openerRef.current = document.activeElement as HTMLElement | null;
       setShowPanel(true);
       setVisible(true);
+      requestAnimationFrame(() => bannerRef.current?.focus());
     };
     return () => {
       delete window.openCookiePreferences;
@@ -78,24 +88,44 @@ export default function CookieBanner() {
     save({ analytics: true, marketing: true });
     setVisible(false);
     setShowPanel(false);
+    restoreFocus();
   };
 
   const rejectAll = () => {
     save({ analytics: false, marketing: false });
     setVisible(false);
     setShowPanel(false);
+    restoreFocus();
   };
 
   const saveSelection = () => {
     save({ analytics, marketing });
     setVisible(false);
     setShowPanel(false);
+    restoreFocus();
   };
+
+  // Spazio pari all'altezza del banner: il focus da tastiera non finisce coperto.
+  useEffect(() => {
+    const banner = bannerRef.current;
+    if (!visible || !banner) return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() =>
+      root.style.setProperty('--cookie-banner-height', `${banner.offsetHeight}px`)
+    );
+    observer.observe(banner);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--cookie-banner-height');
+    };
+  }, [visible]);
 
   if (!visible) return null;
 
   return (
     <div
+      ref={bannerRef}
+      tabIndex={-1}
       role="dialog"
       aria-live="polite"
       aria-label="Informativa sui cookie"
@@ -136,6 +166,7 @@ export default function CookieBanner() {
             </span>
             <label className="cookie-toggle">
               <input
+                ref={firstToggleRef}
                 type="checkbox"
                 checked={analytics}
                 onChange={(e) => setAnalytics(e.target.checked)}
@@ -164,7 +195,11 @@ export default function CookieBanner() {
 
       <div className="cookie-banner-actions">
         {!showPanel && (
-          <button type="button" onClick={() => setShowPanel(true)} className="cookie-btn cookie-btn-secondary">
+          <button type="button" onClick={() => {
+              setShowPanel(true);
+              // il pulsante sparisce: il focus passa al primo interruttore
+              requestAnimationFrame(() => firstToggleRef.current?.focus());
+            }} className="cookie-btn cookie-btn-secondary">
             <T k="cookie-banner.personalizza">Personalizza</T>
           </button>
         )}
