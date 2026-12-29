@@ -134,7 +134,7 @@ export default function Navbar({
             <Link href="/" className="block" onClick={closeMobileMenu}>
               <Image
                 src={logoUrl}
-                alt="PromoSan Logo"
+                alt="PromoSan"
                 width={205}
                 height={38}
                 sizes="205px"
