@@ -29,6 +29,8 @@ const MappaIframe = ({ url, titolo }: MappaIframeProps) => {
     const onFocus = () => setFocused(false);
     window.addEventListener('blur', onBlur);
     window.addEventListener('focus', onFocus);
+    // La mappa compare dopo "Carica la mappa": il pulsante sparisce, il focus passa qui.
+    iframeRef.current?.focus();
     return () => {
       window.removeEventListener('blur', onBlur);
       window.removeEventListener('focus', onFocus);

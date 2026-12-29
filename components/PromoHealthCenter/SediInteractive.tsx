@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
 import SediToggle from './SediToggle';
 import SedeCard from './SedeCard';
+import MappaConsenso from './MappaConsenso';
 import { T } from "@/components/Testi";
 
 // Iframe Google Maps: non necessario al render iniziale, caricato solo lato
@@ -35,6 +36,8 @@ interface SediInteractiveProps {
 
 const SediInteractive = ({ sediData, servizi }: SediInteractiveProps) => {
   const [sedeAttiva, setSedeAttiva] = useState<'sicilia' | 'veneto' | 'piemonte'>('sicilia');
+  // Mappe richieste con il pulsante: finché non lo si preme, nessuna richiesta a Google.
+  const [mappeCaricate, setMappeCaricate] = useState<string[]>([]);
 
   return (
     <>
@@ -61,10 +64,20 @@ const SediInteractive = ({ sediData, servizi }: SediInteractiveProps) => {
             <h3 className="sedi-map-title">
               <T k="sedi-interactive.mappa">Mappa -</T> {sediData[sedeAttiva].regione}
             </h3>
-            <MappaIframe 
-              url={sediData[sedeAttiva].mappaUrl}
-              titolo={sediData[sedeAttiva].mappaTitolo}
-            />
+            {mappeCaricate.includes(sedeAttiva) ? (
+              <MappaIframe
+                key={sedeAttiva}
+                url={sediData[sedeAttiva].mappaUrl}
+                titolo={sediData[sedeAttiva].mappaTitolo}
+              />
+            ) : (
+              <MappaConsenso
+                regione={sediData[sedeAttiva].regione}
+                indirizzo={sediData[sedeAttiva].indirizzo}
+                googleMapsLink={sediData[sedeAttiva].googleMapsLink}
+                onCarica={() => setMappeCaricate((caricate) => [...caricate, sedeAttiva])}
+              />
+            )}
           </div>
         </div>
       </div>  
