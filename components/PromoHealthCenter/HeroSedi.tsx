@@ -57,6 +57,7 @@ const HeroSedi = ({
             style={{ objectFit: 'cover', objectPosition: 'center', zIndex: 0 }}
           />
           <div style={{ position: 'absolute', inset: 0, background: gradient, zIndex: 0 }} />
+          <div className="photo-veil" style={{ '--veil': 0.5 } as React.CSSProperties} aria-hidden="true" />
         </>
       )}
 

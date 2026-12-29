@@ -32,8 +32,10 @@ export default function NewsPageHero({ searchQuery, onSearchChange }: NewsPageHe
         inset: 0,
         background: 'linear-gradient(to right, rgba(44,82,130,0.55), rgba(66,153,225,0.4), rgba(44,82,130,0.55))'
       }}></div>
+        <div className="photo-veil" style={{ '--veil': 0.45 } as React.CSSProperties} aria-hidden="true" />
       <div style={{
         position: 'relative',
+        zIndex: 2,
         maxWidth: '1280px',
         margin: '0 auto',
         padding: '0 1rem'

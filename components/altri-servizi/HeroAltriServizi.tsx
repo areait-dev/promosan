@@ -79,6 +79,7 @@ export default function HeroAltriServizi({
             background: 'linear-gradient(135deg, rgba(26,54,80,0.55) 0%, rgba(44,82,130,0.5) 50%, rgba(66,153,225,0.45) 100%)',
             zIndex: 1,
           }}></div>
+            <div className="photo-veil" style={{ '--veil': 0.55 } as React.CSSProperties} aria-hidden="true" />
         </>
       )}
 
@@ -109,7 +110,7 @@ export default function HeroAltriServizi({
             gap: '0.5rem',
             padding: '0.5rem 1rem',
             marginBottom: '1rem',
-            background: 'rgba(255, 255, 255, 0.2)',
+            background: 'rgba(10, 30, 55, 0.3)',
             backdropFilter: 'blur(8px)',
             borderRadius: '9999px',
             color: '#ffffff',

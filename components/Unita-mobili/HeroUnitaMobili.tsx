@@ -47,6 +47,7 @@ export default function HeroUnitaMobili({
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-r from-primary/50 to-secondary/40" />
+        <div className="photo-veil" style={{ '--veil': 0.45 } as React.CSSProperties} aria-hidden="true" />
       </div>
 
       {/* Pattern puntinato sopra l'immagine */}

@@ -426,7 +426,7 @@ export default function News({
           display: flex;
           justify-content: space-between;
           align-items: center;
-          background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.65) 100%);
+          background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.62) 30%, rgba(0, 0, 0, 0.75) 100%);
           padding: 0 16px 0 0;
           z-index: 2;
           height: 36px;

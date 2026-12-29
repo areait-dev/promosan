@@ -93,6 +93,7 @@ export default function HeroWelfare({
               background: 'linear-gradient(135deg, rgba(26,54,80,0.55) 0%, rgba(44,82,130,0.5) 50%, rgba(66,153,225,0.45) 100%)',
               zIndex: 1,
             }}></div>
+              <div className="photo-veil" style={{ '--veil': 0.4 } as React.CSSProperties} aria-hidden="true" />
           </>
         )}
 
