@@ -1,6 +1,7 @@
 // Helper unico per il tracciamento Google (GA4 + Google Ads).
 // Il caricamento di gtag.js sta in components/GoogleTag.tsx; il Consent Mode v2
 // (default "denied" + update dal banner) sta in app/layout.tsx e non si tocca qui.
+// Senza consenso gli eventi si scartano: non restano in coda in dataLayer.
 // Tutte le funzioni sono sicure se window.gtag non esiste (ad blocker, SSR, ecc.).
 
 // I fallback sono i valori già in uso in produzione: se le variabili d'ambiente
@@ -19,8 +20,20 @@ declare global {
   }
 }
 
+// Scelta salvata dal CookieBanner: statistiche (GA4) e marketing (Google Ads).
+export function readGoogleConsent(): { analytics: boolean; marketing: boolean } {
+  try {
+    const p = JSON.parse(localStorage.getItem('promosan-cookie-consent') || '{}');
+    return { analytics: !!p?.analytics, marketing: !!p?.marketing };
+  } catch {
+    return { analytics: false, marketing: false };
+  }
+}
+
 function gtagSafe(...args: unknown[]) {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  const consent = readGoogleConsent();
+  if (!consent.analytics && !consent.marketing) return;
   try {
     window.gtag(...args);
   } catch {
@@ -45,10 +58,13 @@ export function trackLead({ formName, service, employees, email }: LeadParams) {
   if (now - lastLeadAt < 10_000) return;
   lastLeadAt = now;
 
-  if (ENHANCED_CONVERSIONS && email) {
-    gtagSafe('set', 'user_data', { email: email.trim().toLowerCase() });
+  // Conversione ed email riguardano Google Ads: solo con consenso marketing.
+  if (readGoogleConsent().marketing) {
+    if (ENHANCED_CONVERSIONS && email) {
+      gtagSafe('set', 'user_data', { email: email.trim().toLowerCase() });
+    }
+    gtagSafe('event', 'conversion', { send_to: `${GADS_ID}/${GADS_LEAD_LABEL}` });
   }
-  gtagSafe('event', 'conversion', { send_to: `${GADS_ID}/${GADS_LEAD_LABEL}` });
   gtagSafe('event', 'generate_lead', {
     form_name: formName,
     service: service || undefined,
