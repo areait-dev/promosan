@@ -27,12 +27,26 @@ function restoreCampaignParams() {
   window.history.replaceState(window.history.state, '', url);
 }
 
+// Alla ricarica gtag.js spedirebbe gli eventi ancora in attesa (es. "scroll"):
+// si bloccano le sue due vie di invio. La pagina viene ricaricata subito dopo.
+function blockGoogleRequests() {
+  const isGoogle = (url: unknown) => /google|doubleclick/.test(String(url));
+  const originalFetch = window.fetch.bind(window);
+  window.fetch = (input, init) =>
+    isGoogle(input instanceof Request ? input.url : input)
+      ? Promise.resolve(new Response(null, { status: 204 }))
+      : originalFetch(input, init);
+  const originalBeacon = navigator.sendBeacon.bind(navigator);
+  navigator.sendBeacon = (url, data) => isGoogle(url) || originalBeacon(url, data);
+}
+
 function sync() {
   const consent = readGoogleConsent();
 
   // Revoca: uno script già caricato non si può togliere, si ricarica la pagina.
   if ((configured.analytics && !consent.analytics) || (configured.marketing && !consent.marketing)) {
     Object.assign(window, { [`ga-disable-${GA4_ID}`]: true });
+    blockGoogleRequests();
     window.location.reload();
     return;
   }
