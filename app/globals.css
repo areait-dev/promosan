@@ -3123,7 +3123,8 @@ header li button,
 }
 
 /* Mappe: il focus entra nell'iframe, l'indicatore va sul contenitore. */
-.map-container:focus-within {
+.map-container:focus-within,
+.map-container.is-focused {
   outline: 3px solid var(--color-dark);
   outline-offset: 2px;
   box-shadow: 0 0 0 7px var(--color-white) !important;
