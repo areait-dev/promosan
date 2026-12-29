@@ -198,7 +198,7 @@ export default function VantaggiWelfare({
             }}>
               <Image 
                 src={promoSanLogo}
-                alt="PromoSan Logo"
+                alt="PromoSan"
                 width={120}
                 height={40}
                 style={{

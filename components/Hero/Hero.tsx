@@ -57,7 +57,7 @@ export default function Hero(props: HeroProps = {}) {
         <div className="hero-logo-wrapper">
           <Image
             src={logo}
-            alt="PromoSan Logo"
+            alt="PromoSan"
             className="hero-logo"
             width={270}
             height={50}

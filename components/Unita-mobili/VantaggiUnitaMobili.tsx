@@ -261,7 +261,7 @@ export default function VantaggiUnitaMobili({
               <div style={{ marginBottom: '1.5rem' }}>
                 <Image 
                   src="/assets/img/download-removebg-preview.png"
-                  alt="PromoSan Logo"
+                  alt="PromoSan"
                   width={150}
                   height={48}
                   style={{
