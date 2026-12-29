@@ -239,7 +239,7 @@ export default function Footer({ options, tagline = 'Consulenza specializzata pe
             <div className="footer-logo mb-6">
               <Image
                 src={opt.logoBianco || '/assets/img/PromoSan_white.png'}
-                alt="Logo"
+                alt="PromoSan"
                 width={216}
                 height={40}
                 sizes="(max-width: 768px) 40vw, 216px"
