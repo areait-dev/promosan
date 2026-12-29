@@ -74,6 +74,11 @@ export default function Services({
               className={`service-card ${hoveredCard === index ? 'card-hovered' : ''}`}
               onMouseEnter={() => setHoveredCard(index)}
               onMouseLeave={() => setHoveredCard(null)}
+              // da tastiera la card si apre come al passaggio del mouse
+              onFocus={(e) => {
+                if (e.currentTarget.matches(':focus-visible')) setHoveredCard(index);
+              }}
+              onBlur={() => setHoveredCard(null)}
             >
               {/* Immagine di sfondo */}
               <div className="card-background-container">
