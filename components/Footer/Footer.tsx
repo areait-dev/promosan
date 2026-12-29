@@ -9,6 +9,7 @@ import { FacebookIcon, InstagramIcon, LinkedinIcon } from '../icons/SocialIcons'
 import type { GlobalOptions } from '../../lib/wordpress';
 import { T, useT } from "@/components/Testi";
 import { trackMetaEvent } from '@/lib/metaPixel';
+import { messaggioDiValidazione } from '@/lib/validation/messaggi';
 
 interface NavItem {
   name: string;
@@ -137,7 +138,7 @@ export default function Footer({ options, tagline = 'Consulenza specializzata pe
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Iscrizione non riuscita.');
@@ -148,7 +149,8 @@ export default function Footer({ options, tagline = 'Consulenza specializzata pe
       trackMetaEvent('Subscribe');
     } catch (err) {
       setNewsletterStatus('error');
-      setNewsletterError(err instanceof Error ? err.message : t("footer.iscrizione-non-riuscita", "Iscrizione non riuscita."));
+      // TypeError = rete assente: il testo del browser è in inglese.
+      setNewsletterError(err instanceof Error && !(err instanceof TypeError) ? err.message : t("footer.iscrizione-non-riuscita", "Iscrizione non riuscita."));
     } finally {
       setIsSubmitting(false);
     }
@@ -198,7 +200,12 @@ export default function Footer({ options, tagline = 'Consulenza specializzata pe
                   placeholder={t("footer.la-tua-email", "La tua email")}
                   required
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    e.target.setCustomValidity('');
+                    setEmail(e.target.value);
+                  }}
+                  // fumetto del browser con testo italiano
+                  onInvalid={(e) => e.currentTarget.setCustomValidity(messaggioDiValidazione(e.currentTarget))}
                   className="footer-newsletter-input"
                 />
                 <Mail className="footer-newsletter-icon h-4 w-4" />

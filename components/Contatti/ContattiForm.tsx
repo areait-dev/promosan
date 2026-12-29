@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { T, useT } from "@/components/Testi";
 import { validatePiva, pivaErrorMessage } from "@/lib/validation/piva";
+import { messaggioDiValidazione } from "@/lib/validation/messaggi";
 import { trackLead } from "@/lib/analytics";
 import { trackMetaEvent } from "@/lib/metaPixel";
 
@@ -87,11 +88,11 @@ export default function ContattiForm({
   const focusField = (form: HTMLFormElement, name: string) =>
     showField(form.querySelector<HTMLElement>(`[name="${name}"]`));
 
-  // Validazione del browser: il messaggio resta sotto il campo e il focus va sul primo errore.
+  // Validazione del browser: il messaggio (in italiano) resta sotto il campo e il focus va sul primo errore.
   const handleInvalid = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const field = e.target as HTMLInputElement;
-    setErrors((prev) => ({ ...prev, [field.name]: field.validationMessage }));
+    setErrors((prev) => ({ ...prev, [field.name]: messaggioDiValidazione(field) }));
     if (field.form?.querySelector(':invalid') === field) showField(field);
   };
 
@@ -215,7 +216,8 @@ export default function ContattiForm({
     } catch (err) {
       submitting.current = false;
       setStatus('error');
-      setFeedback(err instanceof Error ? err.message : t("contatti-form.si-e-verificato-un-errore-riprova", "Si è verificato un errore. Riprova più tardi."));
+      // TypeError = rete assente: il testo del browser è in inglese.
+      setFeedback(err instanceof Error && !(err instanceof TypeError) ? err.message : t("contatti-form.si-e-verificato-un-errore-riprova", "Si è verificato un errore. Riprova più tardi."));
     }
   };
 
