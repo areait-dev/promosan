@@ -123,6 +123,8 @@ export default function CaratteristicheServizio({
                     key={src}
                     src={src}
                     alt={`Interno unità mobile - vista ${idx + 1}`}
+                    // le foto fuori vista non vengono lette dagli screen reader
+                    aria-hidden={idx !== currentIndex}
                     className="h-full w-full flex-shrink-0 object-cover"
                     loading={idx === 0 ? 'eager' : 'lazy'}
                   />
