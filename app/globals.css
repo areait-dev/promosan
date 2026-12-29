@@ -2276,6 +2276,18 @@ header li button,
   padding-bottom: var(--space-xs);
 }
 
+/* Titoli h2 nella pagina Sedi: su schermo piccolo restano della misura di prima */
+@media (max-width: 768px) {
+  h2.sedi-map-title,
+  h2.rete-partner-title {
+    font-size: 1.25rem !important;
+  }
+
+  h2.sede-services-title {
+    font-size: var(--text-lg) !important;
+  }
+}
+
 .sedi-map-title::after {
   content: '';
   position: absolute;
@@ -2309,6 +2321,54 @@ header li button,
 .map-container:hover {
   box-shadow: var(--shadow-xl);
   opacity: 0.95;
+}
+
+/* Riquadro mostrato finché non si chiede di caricare la mappa di Google */
+.map-container.map-consenso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  color: var(--color-gray-700);
+}
+
+/* niente velo al passaggio del mouse né anello sull'intero riquadro: il focus è sul singolo comando */
+.map-container.map-consenso:hover {
+  opacity: 1;
+}
+
+.map-container.map-consenso:focus-within {
+  outline: none;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.map-consenso p {
+  margin: 0;
+}
+
+.map-consenso-link {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.map-consenso-btn {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: 14px;
+  padding: 0.75rem 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-consenso a:focus-visible,
+.map-consenso button:focus-visible {
+  outline: 3px solid var(--color-dark);
+  outline-offset: 3px;
 }
 
 .map-iframe {

@@ -102,9 +102,9 @@ export default function CaratteristicheServizio({
           className="animate-on-load mb-10 max-w-none opacity-0 transition-all duration-700 ease-out"
           style={{ transform: 'translateY(20px)', transitionDelay: '0.1s' }}
         >
-          <h4 className="mb-4 text-left text-xl font-bold text-primary">
+          <h3 className="mb-4 text-left !text-[24px] !font-bold text-primary">
             <T k="caratteristiche-servizio.unita-mobile-di-telemedicina-brevettata">UNITÀ MOBILE DI TELEMEDICINA BREVETTATA</T>
-          </h4>
+          </h3>
           <p className="text-gray-600">
             <strong className="text-primary"><T k="caratteristiche-servizio.promosan-detiene-il-brevetto">PromoSan detiene il brevetto</T></strong> <T k="caratteristiche-servizio.per-l-apos-unita-mobile-di">per l&apos;Unità
             Mobile di Telemedicina sul Lavoro, un&apos;innovazione all&apos;avanguardia che anticipa le
@@ -198,7 +198,7 @@ export default function CaratteristicheServizio({
                 style={{ transform: 'translateY(20px)', transitionDelay: `${(cat.id + 1) * 0.1}s` }}
               >
                 <div className="h-full rounded-xl border border-secondary/20 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md">
-                  <h4 className="mb-4 text-left text-xl font-bold text-primary">{cat.title}</h4>
+                  <h3 className="mb-4 text-left !text-[24px] !font-bold text-primary">{cat.title}</h3>
                   <ul className="flex flex-col gap-3">
                     {cat.items.map((item, idx) => (
                       <li key={idx} className="flex items-start">
@@ -222,9 +222,9 @@ export default function CaratteristicheServizio({
               style={{ transform: 'translateY(20px)', transitionDelay: `${(index + 4) * 0.15}s` }}
             >
               <div className="flex h-full flex-col rounded-xl bg-white p-8 shadow-lg transition-all duration-300">
-                <h4 className="mb-4 w-full text-left text-xl font-bold text-primary transition-colors duration-300">
+                <h3 className="mb-4 w-full text-left !text-[24px] !font-bold text-primary transition-colors duration-300">
                   {index === 0 ? t("caratteristiche-servizio.soluzione-flessibile", "SOLUZIONE FLESSIBILE") : t("caratteristiche-servizio.efficienza-operativa", "EFFICIENZA OPERATIVA")}
-                </h4>
+                </h3>
                 <p className="text-left text-gray-600">
                   {index === 0 ? (
                     <>

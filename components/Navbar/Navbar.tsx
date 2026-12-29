@@ -134,7 +134,7 @@ export default function Navbar({
             <Link href="/" className="block" onClick={closeMobileMenu}>
               <Image
                 src={logoUrl}
-                alt="PromoSan Logo"
+                alt="PromoSan"
                 width={205}
                 height={38}
                 sizes="205px"
@@ -174,8 +174,12 @@ export default function Navbar({
                   aria-expanded={servicesExpanded}
                   aria-controls="menu-servizi"
                   onClick={(e) => {
-                    // detail === 0: attivato con Invio o Spazio; il clic del mouse non cambia nulla.
-                    if (e.detail !== 0) return;
+                    // Il clic del mouse (puntatore sul pulsante) non cambia nulla: apre già l'hover.
+                    // Negli altri casi il clic apre e chiude: Invio e Spazio (detail 0) e screen
+                    // reader, che possono inviare un clic con detail 1 senza puntatore sopra.
+                    if (e.detail !== 0 && servicesHover) return;
+                    // con il focus sul pulsante, uscendo dal menu si richiude
+                    e.currentTarget.focus();
                     setServicesOpen(!servicesExpanded);
                     setServicesDismissed(servicesExpanded);
                   }}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { GA4_ID, GADS_ID, readGoogleConsent } from '@/lib/analytics';
+import { GA4_ID, GADS_ID, deleteGoogleCookies, readGoogleConsent } from '@/lib/analytics';
 import { CONSENT_CHANGE_EVENT, CONSENT_STORAGE_KEY } from '@/lib/metaPixel';
 
 // Unico punto in cui viene caricato gtag.js, e solo dopo il consenso del
@@ -42,6 +42,8 @@ function blockGoogleRequests() {
 
 function sync() {
   const consent = readGoogleConsent();
+  // Anche dopo la ricarica: gtag.js può riscrivere i cookie mentre la pagina si chiude.
+  deleteGoogleCookies(consent);
 
   // Revoca: uno script già caricato non si può togliere, si ricarica la pagina.
   if ((configured.analytics && !consent.analytics) || (configured.marketing && !consent.marketing)) {

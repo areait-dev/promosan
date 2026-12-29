@@ -30,6 +30,24 @@ export function readGoogleConsent(): { analytics: boolean; marketing: boolean } 
   }
 }
 
+// Cancella i cookie di Google rimasti per le categorie non accettate (dopo una
+// revoca): _ga* = GA4, _gcl* = Google Ads (che usa anche localStorage).
+export function deleteGoogleCookies(consent: { analytics: boolean; marketing: boolean }) {
+  const prefixes = [...(consent.analytics ? [] : ['_ga']), ...(consent.marketing ? [] : ['_gcl'])];
+  const revoked = (name: string) => prefixes.some((prefix) => name.startsWith(prefix));
+  const host = window.location.hostname.split('.');
+  // gtag scrive sul dominio principale (.promosan.eu): si provano tutti i livelli.
+  const domains = ['', ...host.map((_, i) => `; domain=.${host.slice(i).join('.')}`)];
+  for (const name of document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter(revoked)) {
+    for (const domain of domains) document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
+  }
+  try {
+    Object.keys(localStorage).filter(revoked).forEach((key) => localStorage.removeItem(key));
+  } catch {
+    /* storage non disponibile */
+  }
+}
+
 function gtagSafe(...args: unknown[]) {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
   const consent = readGoogleConsent();
