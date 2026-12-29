@@ -47,6 +47,7 @@ export default function HeroUnitaMobili({
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-r from-primary/50 to-secondary/40" />
+        <div className="photo-veil" style={{ '--veil': 0.45 } as React.CSSProperties} aria-hidden="true" />
       </div>
 
       {/* Pattern puntinato sopra l'immagine */}
@@ -83,6 +84,7 @@ export default function HeroUnitaMobili({
           <div className="mt-24 flex w-full flex-col items-center pb-8">
             <button
               onClick={scrollToContent}
+              aria-label="Scorri per saperne di più"
               className="flex flex-col items-center gap-2 border-none bg-none text-xs font-semibold uppercase tracking-[1.5px] text-white/90 transition-all duration-300 hover:-translate-y-0.5 hover:text-white"
             >
               <span className="hero-scroll-label">Scorri per saperne di più</span>

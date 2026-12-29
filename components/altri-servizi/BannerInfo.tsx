@@ -32,7 +32,7 @@ export default function BannerInfo() {
 
       <style jsx>{`
         .banner-info-section {
-          background: linear-gradient(to right, #2c5282, #4299e1);
+          background: linear-gradient(to right, #2c5282, #2b6cb0);
           padding: 4.5rem 1rem;
           text-align: center;
           color: #ffffff;
@@ -102,7 +102,7 @@ export default function BannerInfo() {
           padding: 0.5rem 1.5rem;
           border-radius: 9999px;
           font-size: clamp(0.75rem, 2vw, 0.85rem);
-          color: rgba(255, 255, 255, 0.8);
+          color: #ffffff;
           backdrop-filter: blur(4px);
         }
 

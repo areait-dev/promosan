@@ -4,7 +4,7 @@ import { T } from "@/components/Testi";
 
 const CtaUnitaMobili = () => {
   return (
-    <section className="py-24 bg-gradient-to-br from-primary to-secondary">
+    <section className="py-24 bg-gradient-to-br from-primary to-[#2b6cb0]">
       <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
         <div className="text-center">
           {/* Titolo */}

@@ -178,7 +178,7 @@ export default function VantaggiWelfare({
           style={{ 
             marginTop: 'clamp(3rem, 8vw, 5rem)',
             padding: 'clamp(1.5rem, 4vw, 2rem)',
-            background: 'linear-gradient(to right, #2c5282, #4299e1)',
+            background: 'linear-gradient(to right, #2c5282, #2b6cb0)',
             borderRadius: '1.5rem',
             boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
             opacity: 0,

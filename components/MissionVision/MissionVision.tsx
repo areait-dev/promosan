@@ -163,12 +163,11 @@ export default function MissionVision({
           font-weight: 700;
           font-size: 14px;
           border: none;
-          outline: none;
           border-radius: 6px;
           cursor: pointer;
           transition: all 0.2s ease;
           background-color: transparent;
-          color: #718096;
+          color: #4a5568;
           text-transform: uppercase;
           white-space: nowrap;
         }

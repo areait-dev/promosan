@@ -50,6 +50,7 @@ export default function HeroMedicinaLavoro({
             style={{ objectFit: 'cover', objectPosition: 'center top', zIndex: 0 }}
           />
           <div className="hero-overlay" aria-hidden="true" />
+          <div className="photo-veil" style={{ '--veil': 0.35 } as React.CSSProperties} aria-hidden="true" />
         </>
       )}
       <div className="hero-content">

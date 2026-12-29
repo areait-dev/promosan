@@ -122,7 +122,7 @@ export default function RiunioneAllegatoSection() {
         }
 
         .badge-trasmissione {
-          background: #3b82f6;
+          background: #2563eb;
         }
 
         .ra-card-body {
@@ -147,7 +147,7 @@ export default function RiunioneAllegatoSection() {
         .ra-box-title {
           font-size: 11px;
           font-weight: 700;
-          color: #3b82f6;
+          color: #2563eb;
           margin-bottom: 6px;
           letter-spacing: 0.5px;
         }

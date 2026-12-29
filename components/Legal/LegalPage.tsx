@@ -48,7 +48,16 @@ export default function LegalPage({ title, intro, sections, options, html }: Leg
             {html ? (
               <>
                 <style>{LEGAL_HTML_CSS}</style>
-                <div className="legal-wp" dangerouslySetInnerHTML={{ __html: html }} />
+                <div
+                  className="legal-wp"
+                  dangerouslySetInnerHTML={{
+                    // tabelle di WordPress scorrevoli anche da tastiera
+                    __html: html.replace(
+                      /<figure(?=[^>]*wp-block-table)/g,
+                      '<figure tabindex="0" role="region" aria-label="Tabella"'
+                    ),
+                  }}
+                />
               </>
             ) : (
               <>
@@ -70,7 +79,12 @@ export default function LegalPage({ title, intro, sections, options, html }: Leg
                   </p>
                 ))}
                 {section.table && (
-                  <div style={{ overflowX: 'auto', marginTop: '0.5rem' }}>
+                  <div
+                    tabIndex={0}
+                    role="region"
+                    aria-label={section.heading || title}
+                    style={{ overflowX: 'auto', marginTop: '0.5rem' }}
+                  >
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.92rem' }}>
                       <thead>
                         <tr>

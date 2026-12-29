@@ -1,5 +1,5 @@
 'use client'
-import React from 'react';
+import React, { Fragment } from 'react';
 import { T, useT } from "@/components/Testi";
 
 export default function NominaMedicoSection() {
@@ -50,7 +50,7 @@ export default function NominaMedicoSection() {
         {/* Grid Cards - completamente responsive */}
         <div className="nomina-grid" style={{ 
           display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
+          gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
           gap: '2rem',
           width: '100%',
           marginTop: '1.5rem'
@@ -68,7 +68,7 @@ export default function NominaMedicoSection() {
           {/* Card 2 - SOLO COORDINATO */}
           <Card 
             badgeText="Flessibile"
-            badgeColor="#4299e1"
+            badgeColor="#2b6cb0"
             title={t("nomina-medico-section.solo-coordinato", "SOLO COORDINATO")}
             description={t("nomina-medico-section.il-servizio-si-concentra-sull-attivita", "Il servizio si concentra sull'attività operativa di sorveglianza sanitaria, perfetto per aziende che hanno già una struttura di coordinamento definita o che necessitano di supporto specialistico su specifiche sedi o reparti.")}
             recommendation={t("nomina-medico-section.aziende-con-team-rspp-interno-realta", "Aziende con team RSPP interno, realtà che hanno già strutture di coordinamento")}
@@ -95,13 +95,13 @@ export default function NominaMedicoSection() {
 
           @media (max-width: 900px) {
             .nomina-grid {
-              grid-template-columns: repeat(2, 1fr) !important;
+              grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
             }
           }
 
           @media (max-width: 600px) {
             .nomina-grid {
-              grid-template-columns: 1fr !important;
+              grid-template-columns: minmax(0, 1fr) !important;
               gap: 1.5rem !important;
             }
           }
@@ -174,9 +174,13 @@ function Card({
         fontWeight: '700', 
         color: 'var(--color-primary)',
         marginBottom: '1.2rem',
-        lineHeight: '1.35'
+        lineHeight: '1.35',
+        overflowWrap: 'anywhere'
       }}>
-        {title}
+        {/* <wbr>: sugli schermi stretti va a capo dopo la barra, non a metà parola */}
+        {title.split('/').map((part, i) => (
+          <Fragment key={i}>{i > 0 && <>/<wbr /></>}{part}</Fragment>
+        ))}
       </h4>
       
       <p style={{ 

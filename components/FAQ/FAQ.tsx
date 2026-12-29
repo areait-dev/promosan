@@ -139,7 +139,7 @@ export default function FAQ({
           }
 
           .faq-badge {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            background: linear-gradient(135deg, var(--color-primary) 0%, #2b6cb0 100%);
             color: var(--color-white);
             display: inline-flex;
             align-items: center;

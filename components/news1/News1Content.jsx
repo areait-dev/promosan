@@ -181,7 +181,7 @@ const News1Content = ({ news }) => {
         .news-tags-label {
           font-size: 0.85rem;
           font-weight: 600;
-          color: #718096;
+          color: #4a5568;
           padding-top: 0.35rem;
           flex-shrink: 0;
         }

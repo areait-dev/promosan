@@ -75,7 +75,7 @@ export default function ServiziInSviluppo({
               gap: '0.5rem',
               padding: '0.5rem 1rem',
               marginBottom: '1rem',
-              background: 'linear-gradient(to right, #2c5282, #4299e1, #2c5282)',
+              background: 'linear-gradient(to right, #2c5282, #2b6cb0, #2c5282)',
               borderRadius: '9999px',
               boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
               color: '#ffffff',

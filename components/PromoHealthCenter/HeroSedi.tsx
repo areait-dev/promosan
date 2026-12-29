@@ -35,7 +35,7 @@ const HeroSedi = ({
     <section
       className="hero-sedi"
       style={{
-        background: 'linear-gradient(90deg, #2c5282 0%, #4299e1 100%)',
+        background: 'linear-gradient(90deg, #2c5282 0%, #2b6cb0 100%)',
         position: 'relative',
         overflow: 'hidden',
         marginBottom: '80px',
@@ -57,6 +57,7 @@ const HeroSedi = ({
             style={{ objectFit: 'cover', objectPosition: 'center', zIndex: 0 }}
           />
           <div style={{ position: 'absolute', inset: 0, background: gradient, zIndex: 0 }} />
+          <div className="photo-veil" style={{ '--veil': 0.5 } as React.CSSProperties} aria-hidden="true" />
         </>
       )}
 

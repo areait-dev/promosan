@@ -36,6 +36,14 @@ const getTagStyle = (tag) => {
   return styles[tag] || { background: '#f3f4f6', color: '#1f2937' };
 };
 
+// Solo le slide visibili ricevono focus e vengono lette dagli screen reader.
+const hideOffscreenSlides = (swiper) => {
+  const perView = Math.ceil(Number(swiper.params.slidesPerView) || 1);
+  swiper.slides.forEach((slide, i) => {
+    slide.inert = i < swiper.activeIndex || i >= swiper.activeIndex + perView;
+  });
+};
+
 const News1Related = ({ relatedNews }) => {
   const swiperRef = useRef(null);
 
@@ -50,7 +58,18 @@ const News1Related = ({ relatedNews }) => {
         </p>
       </div>
 
-      <div className="carousel-container" style={{ position: 'relative' }}>
+      <div
+        className="carousel-container"
+        style={{ position: 'relative' }}
+        // Con il focus da tastiera dentro il carosello lo scorrimento automatico si ferma,
+        // altrimenti la slide in uso diventerebbe invisibile.
+        onFocus={(e) => {
+          if (e.target.matches(':focus-visible')) swiperRef.current?.autoplay?.stop();
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) swiperRef.current?.autoplay?.start();
+        }}
+      >
         <Swiper
           modules={[Pagination, Autoplay]}
           spaceBetween={24}
@@ -60,6 +79,10 @@ const News1Related = ({ relatedNews }) => {
           onBeforeInit={(swiper) => {
             swiperRef.current = swiper;
           }}
+          onAfterInit={hideOffscreenSlides}
+          onSlideChange={hideOffscreenSlides}
+          onBreakpoint={hideOffscreenSlides}
+          onResize={hideOffscreenSlides}
           breakpoints={{
             640: { slidesPerView: 2 },
             1024: { slidesPerView: 3 }
@@ -234,7 +257,7 @@ const News1Related = ({ relatedNews }) => {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.65) 100%);
+          background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.62) 30%, rgba(0, 0, 0, 0.75) 100%);
           padding: 0 16px 0 0;
           z-index: 2;
           height: 36px;
@@ -304,7 +327,7 @@ const News1Related = ({ relatedNews }) => {
         }
 
         .news-card-time {
-          color: #94a3b8;
+          color: #64748b;
           font-size: 0.8rem;
           display: flex;
           align-items: center;

@@ -188,8 +188,13 @@ export default function Footer({ options, tagline = 'Consulenza specializzata pe
               className="footer-newsletter-form"
             >
               <div className="footer-newsletter-input-wrapper">
+                <label htmlFor="newsletter-email" className="sr-only">
+                  {t("footer.la-tua-email", "La tua email")}
+                </label>
                 <input
+                  id="newsletter-email"
                   type="email"
+                  aria-required="true"
                   placeholder={t("footer.la-tua-email", "La tua email")}
                   required
                   value={email}
@@ -405,7 +410,7 @@ export default function Footer({ options, tagline = 'Consulenza specializzata pe
 
         .footer-newsletter-text {
           flex: 1;
-          min-width: 250px;
+          min-width: min(250px, 100%);
         }
 
         .footer-newsletter-text h3 {
@@ -427,7 +432,7 @@ export default function Footer({ options, tagline = 'Consulenza specializzata pe
           align-items: center;
           gap: 16px;
           flex: 1.2;
-          min-width: 300px;
+          min-width: min(300px, 100%);
         }
 
         .footer-newsletter-input-wrapper {
@@ -456,7 +461,7 @@ export default function Footer({ options, tagline = 'Consulenza specializzata pe
         }
 
         .footer-newsletter-btn {
-          background: linear-gradient(135deg, #2c5282 0%, #4299e1 100%) !important;
+          background: linear-gradient(135deg, #2c5282 0%, #2b6cb0 100%) !important;
           color: #fff !important;
           padding: 0 24px !important;
           height: 42px;
@@ -615,7 +620,7 @@ export default function Footer({ options, tagline = 'Consulenza specializzata pe
         }
 
         .footer-btn-secondary {
-          background: linear-gradient(135deg, #4299e1, #2b6cb0) !important;
+          background: linear-gradient(135deg, #2b6cb0, #2c5282) !important;
           color: #fff !important;
           border-radius: 14px !important;
           padding: 0.7rem 1.6rem !important;

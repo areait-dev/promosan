@@ -69,7 +69,7 @@ export default function HeroWelfare({
           justifyContent: 'center',
           background: backgroundImage
             ? undefined
-            : 'linear-gradient(135deg, #1a3650 0%, #2c5282 50%, #4299e1 100%)',
+            : 'linear-gradient(135deg, #1a3650 0%, #2c5282 50%, #2b6cb0 100%)',
           overflow: 'hidden',
           padding: '4rem 1rem'
         }}
@@ -93,6 +93,7 @@ export default function HeroWelfare({
               background: 'linear-gradient(135deg, rgba(26,54,80,0.55) 0%, rgba(44,82,130,0.5) 50%, rgba(66,153,225,0.45) 100%)',
               zIndex: 1,
             }}></div>
+              <div className="photo-veil" style={{ '--veil': 0.4 } as React.CSSProperties} aria-hidden="true" />
           </>
         )}
 
@@ -190,7 +191,7 @@ export default function HeroWelfare({
                 fontSize: 'var(--text-sm)',
                 fontWeight: '600',
                 color: '#ffffff',
-                background: '#4299e1',
+                background: '#2b6cb0',
                 borderRadius: '14px',
                 border: 'none',
                 cursor: 'pointer',
@@ -206,7 +207,7 @@ export default function HeroWelfare({
                 e.currentTarget.style.boxShadow = '0 20px 25px -5px rgba(0, 0, 0, 0.3)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = '#4299e1';
+                e.currentTarget.style.background = '#2b6cb0';
                 e.currentTarget.style.color = '#ffffff';
                 e.currentTarget.style.transform = 'translateY(0)';
                 e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.2)';

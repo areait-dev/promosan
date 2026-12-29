@@ -101,7 +101,7 @@ export default function MobileStickyBar() {
           onClick={scrollToForm}
           tabIndex={hidden ? -1 : 0}
           style={{
-            background: 'linear-gradient(135deg, #2c5282, #4299e1)',
+            background: 'linear-gradient(135deg, #2c5282, #2b6cb0)',
             color: '#ffffff',
             border: 'none',
           }}

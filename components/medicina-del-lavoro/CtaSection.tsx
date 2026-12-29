@@ -7,7 +7,7 @@ export default function CtaSection() {
   return (
     <section style={{ 
       padding: '4rem 0', 
-      background: 'linear-gradient(to right, #2c5282, #4299e1)',
+      background: 'linear-gradient(to right, #2c5282, #2b6cb0)',
       position: 'relative',
       overflow: 'hidden'
     }}>

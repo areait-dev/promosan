@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -21,6 +21,26 @@ export default function Navbar({
   const [isServiziOpen, setIsServiziOpen] = useState(false);
   const [isSearchOverlayOpen, setIsSearchOverlayOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  // Sottomenu "Servizi" desktop: il mouse resta gestito dal CSS (:hover), qui c'è
+  // lo stato per tastiera (servicesOpen), per aria-expanded (servicesHover) e per Esc.
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [servicesHover, setServicesHover] = useState(false);
+  const [servicesDismissed, setServicesDismissed] = useState(false);
+  const servicesBtnRef = useRef<HTMLButtonElement>(null);
+  const servicesExpanded = !servicesDismissed && (servicesOpen || servicesHover);
+
+  useEffect(() => {
+    if (!servicesExpanded) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const li = servicesBtnRef.current?.parentElement;
+      if (li?.contains(document.activeElement)) servicesBtnRef.current?.focus();
+      setServicesOpen(false);
+      setServicesDismissed(true);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [servicesExpanded]);
 
   const router = useRouter();
 
@@ -48,6 +68,17 @@ export default function Navbar({
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
     setIsServiziOpen(false);
+    setServicesOpen(false);
+  };
+
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const searchBtnRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  const closeSearchOverlay = () => {
+    setIsSearchOverlayOpen(false);
+    searchBtnRef.current?.focus();
   };
 
   const handleSearch = (e: React.FormEvent) => {
@@ -60,22 +91,47 @@ export default function Navbar({
     }
   };
 
+  // A menu o ricerca aperti: Esc chiude e riporta il focus sul pulsante,
+  // Tab e Maiusc+Tab restano dentro (nel menu è compreso il pulsante che lo chiude).
   useEffect(() => {
-    if (!isSearchOverlayOpen) return;
+    if (!isMobileMenuOpen && !isSearchOverlayOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsSearchOverlayOpen(false);
+      if (e.key === 'Escape') {
+        if (isSearchOverlayOpen) {
+          setIsSearchOverlayOpen(false);
+          searchBtnRef.current?.focus();
+        } else {
+          setIsMobileMenuOpen(false);
+          setIsServiziOpen(false);
+          menuBtnRef.current?.focus();
+        }
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const roots = isSearchOverlayOpen ? [overlayRef.current] : [menuBtnRef.current, menuRef.current];
+      const selector = 'a[href], button:not([disabled]), input:not([disabled])';
+      const items = roots
+        .flatMap((root) =>
+          root ? [...(root.matches(selector) ? [root] : []), ...root.querySelectorAll<HTMLElement>(selector)] : []
+        )
+        .filter((el) => !el.closest('[inert]') && el.getClientRects().length > 0);
+      if (!items.length) return;
+      e.preventDefault();
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      const next = i === -1 ? (e.shiftKey ? items.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+      items[next].focus();
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isSearchOverlayOpen]);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isMobileMenuOpen, isSearchOverlayOpen]);
 
   return (
-    <header className="bg-primary sticky top-0 z-50 w-full shadow-xl">
+    <header className="site-header bg-primary sticky top-0 z-50 w-full shadow-xl">
       <div className="container">
         <div className="navbar-inner flex justify-between items-center h-[100px] lg:h-20">
           {/* Logo a sinistra */}
           <div className="flex-shrink-0">
-            <Link href="/" onClick={closeMobileMenu}>
+            <Link href="/" className="block" onClick={closeMobileMenu}>
               <Image
                 src={logoUrl}
                 alt="PromoSan Logo"
@@ -98,12 +154,36 @@ export default function Navbar({
               </li>
 
               {/* Servizi Dropdown */}
-              <li className="relative group">
-                <button className="nav-pill flex items-center gap-1">
+              <li
+                className={`relative group ${servicesOpen ? 'is-open' : ''} ${servicesDismissed ? 'is-dismissed' : ''}`}
+                onMouseEnter={() => setServicesHover(true)}
+                onMouseLeave={() => {
+                  setServicesHover(false);
+                  setServicesDismissed(false);
+                }}
+                onBlur={(e) => {
+                  if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+                  setServicesOpen(false);
+                  setServicesDismissed(false);
+                }}
+              >
+                <button
+                  ref={servicesBtnRef}
+                  type="button"
+                  className="nav-pill flex items-center gap-1"
+                  aria-expanded={servicesExpanded}
+                  aria-controls="menu-servizi"
+                  onClick={(e) => {
+                    // detail === 0: attivato con Invio o Spazio; il clic del mouse non cambia nulla.
+                    if (e.detail !== 0) return;
+                    setServicesOpen(!servicesExpanded);
+                    setServicesDismissed(servicesExpanded);
+                  }}
+                >
                   <span><T k="navbar.servizi">Servizi</T></span>
                   <ChevronDown className="h-3 w-3 transition-transform duration-300 group-hover:rotate-180" />
                 </button>
-                <div className="dropdown-menu">
+                <div id="menu-servizi" className="dropdown-menu">
                   <Link
                     href="/medicina-del-lavoro"
                     className="dropdown-item"
@@ -158,7 +238,11 @@ export default function Navbar({
               per evitare l'overlap tra menu/search/CTA in quella fascia. */}
           <div className="navbar-actions hidden lg:flex gap-3 2xl:gap-6 items-center">
             <form onSubmit={handleSearch} className="search-form hidden 2xl:flex">
+              <label htmlFor="search-desktop" className="sr-only">
+                {t("navbar.cerca-nel-sito", "Cerca nel sito...")}
+              </label>
               <input
+                id="search-desktop"
                 type="text"
                 placeholder="Cerca..."
                 value={searchQuery}
@@ -168,8 +252,11 @@ export default function Navbar({
               <button type="submit" className="sr-only"><T k="navbar.cerca">Cerca</T></button>
             </form>
             <button
+              ref={searchBtnRef}
               type="button"
               onClick={() => setIsSearchOverlayOpen(true)}
+              aria-expanded={isSearchOverlayOpen}
+              aria-haspopup="dialog"
               className="search-icon-btn flex 2xl:hidden"
               aria-label="Cerca"
             >
@@ -187,7 +274,11 @@ export default function Navbar({
 
           {/* Hamburger Mobile */}
           <button
+            ref={menuBtnRef}
+            type="button"
             id="menuToggle"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls={isMobileMenuOpen ? 'menu-mobile' : undefined}
             className={`hamburger-btn ${isMobileMenuOpen ? 'active' : ''}`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Menu"
@@ -201,7 +292,7 @@ export default function Navbar({
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-x-4 top-28 z-50 max-h-[70vh] overflow-y-auto rounded-2xl bg-white shadow-2xl lg:hidden">
+        <div ref={menuRef} id="menu-mobile" className="fixed inset-x-4 top-28 z-50 max-h-[70vh] overflow-y-auto rounded-2xl bg-white shadow-2xl lg:hidden">
           <div className="p-2 flex flex-col">
             <Link 
               href="/" 
@@ -216,6 +307,8 @@ export default function Navbar({
             {/* Servizi mobile */}
             <div>
               <button
+                type="button"
+                aria-expanded={isServiziOpen}
                 className="mobile-dropdown-btn"
                 onClick={() => setIsServiziOpen(!isServiziOpen)}
               >
@@ -225,9 +318,11 @@ export default function Navbar({
                 }`} />
               </button>
               
-              <div className={`mobile-submenu ${
-                isServiziOpen ? 'open' : ''
-              }`}>
+              {/* inert: a sottomenu chiuso i link non sono né raggiungibili né letti */}
+              <div
+                inert={!isServiziOpen}
+                className={`mobile-submenu ${isServiziOpen ? 'open' : ''}`}
+              >
                 <div className="pb-2 pl-4 pr-4 flex flex-col space-y-1">
                   <Link 
                     href="/medicina-del-lavoro" 
@@ -293,7 +388,11 @@ export default function Navbar({
             <div className="px-4 py-3">
               <form onSubmit={handleSearch} className="relative">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <label htmlFor="search-mobile" className="sr-only">
+                  {t("navbar.cerca-nel-sito", "Cerca nel sito...")}
+                </label>
                 <input
+                  id="search-mobile"
                   type="text"
                   placeholder={t("navbar.cerca-nel-sito", "Cerca nel sito...")}
                   value={searchQuery}
@@ -309,7 +408,7 @@ export default function Navbar({
                 href={areaRiservataUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary px-4 py-3 font-medium text-white"
+                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-[#2b6cb0] px-4 py-3 font-medium text-white"
                 onClick={closeMobileMenu}
               >
                 <Lock className="h-4 w-4" />
@@ -323,11 +422,12 @@ export default function Navbar({
       {/* Overlay ricerca: usato tra 1024 e 1535px (icona), vedi navbar-actions */}
       {isSearchOverlayOpen && (
         <div
+          ref={overlayRef}
           className="search-overlay"
           role="dialog"
           aria-modal="true"
           aria-label="Cerca nel sito"
-          onClick={() => setIsSearchOverlayOpen(false)}
+          onClick={closeSearchOverlay}
         >
           <form
             onSubmit={handleSearch}
@@ -335,7 +435,11 @@ export default function Navbar({
             onClick={(e) => e.stopPropagation()}
           >
             <Search className="h-4 w-4 text-gray-400" />
+            <label htmlFor="search-overlay" className="sr-only">
+              {t("navbar.cerca-nel-sito", "Cerca nel sito...")}
+            </label>
             <input
+              id="search-overlay"
               type="text"
               autoFocus
               placeholder={t("navbar.cerca-nel-sito", "Cerca nel sito...")}
@@ -345,7 +449,7 @@ export default function Navbar({
             />
             <button
               type="button"
-              onClick={() => setIsSearchOverlayOpen(false)}
+              onClick={closeSearchOverlay}
               className="search-overlay-close"
               aria-label="Chiudi ricerca"
             >

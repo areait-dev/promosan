@@ -115,7 +115,6 @@ export default function VisiteMedicheSection({
                 borderRadius: '8px',
                 transition: 'all 0.2s ease',
                 border: 'none',
-                outline: 'none',
                 cursor: 'pointer',
                 backgroundColor: activeTab === tab ? '#2c5282' : '#edf2f7',
                 color: activeTab === tab ? '#ffffff' : '#475569',

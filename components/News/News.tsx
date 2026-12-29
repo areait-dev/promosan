@@ -207,7 +207,7 @@ export default function News({
               ref={carouselRef}
               className="carousel-track"
             >
-              {newsList.map((item) => {
+              {newsList.map((item, index) => {
                 const { day, month } = parseDate(item.date);
                 const primaryCategory = item.categories[0] ?? 'normativa';
                 const tagLabel = CATEGORY_LABELS[primaryCategory] ?? primaryCategory;
@@ -230,6 +230,8 @@ export default function News({
                   <div
                     key={item.id}
                     className="news-card"
+                    // Le slide fuori vista non ricevono focus e non vengono lette.
+                    inert={index < currentIndex || index >= currentIndex + itemsPerView}
                   >
                     <Link
                       href={`/news/${item.slug ?? item.id}`}
@@ -424,7 +426,7 @@ export default function News({
           display: flex;
           justify-content: space-between;
           align-items: center;
-          background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.65) 100%);
+          background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.62) 30%, rgba(0, 0, 0, 0.75) 100%);
           padding: 0 16px 0 0;
           z-index: 2;
           height: 36px;
@@ -470,7 +472,7 @@ export default function News({
         }
 
         .news-card-link:hover .news-card-title {
-          color: var(--color-secondary) !important;
+          color: #2b6cb0 !important;
         }
 
         .news-card-excerpt {
@@ -494,7 +496,7 @@ export default function News({
         }
 
         .news-card-time {
-          color: #94a3b8;
+          color: #64748b;
           font-size: 0.8rem;
           display: flex;
           align-items: center;
@@ -512,7 +514,7 @@ export default function News({
         }
 
         .news-card-link:hover .news-card-link-text {
-          color: var(--color-secondary) !important;
+          color: #2b6cb0 !important;
           gap: 7px;
         }
 

@@ -49,6 +49,7 @@ export default function Hero(props: HeroProps = {}) {
           quality={75}
         />
         <div className="hero-overlay"></div>
+        <div className="photo-veil" style={{ '--veil': 0.45 } as React.CSSProperties} aria-hidden="true" />
       </div>
 
       <div className="hero-content-homepage">
@@ -194,7 +195,7 @@ export default function Hero(props: HeroProps = {}) {
           max-width: 1000px;
           margin: 0 auto var(--space-md);
           padding: 6px var(--space-md);
-          background: rgba(255,255,255,0.08);
+          background: rgba(10,30,55,0.45);
           backdrop-filter: blur(20px);
           -webkit-backdrop-filter: blur(20px);
           border-radius: var(--border-radius-lg);

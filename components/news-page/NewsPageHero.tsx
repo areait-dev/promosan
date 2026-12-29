@@ -32,8 +32,10 @@ export default function NewsPageHero({ searchQuery, onSearchChange }: NewsPageHe
         inset: 0,
         background: 'linear-gradient(to right, rgba(44,82,130,0.55), rgba(66,153,225,0.4), rgba(44,82,130,0.55))'
       }}></div>
+        <div className="photo-veil" style={{ '--veil': 0.45 } as React.CSSProperties} aria-hidden="true" />
       <div style={{
         position: 'relative',
+        zIndex: 2,
         maxWidth: '1280px',
         margin: '0 auto',
         padding: '0 1rem'
@@ -67,7 +69,11 @@ export default function NewsPageHero({ searchQuery, onSearchChange }: NewsPageHe
               width: '100%',
               maxWidth: '600px'
             }}>
+              <label htmlFor="news-search" className="sr-only">
+                {t("news-page-hero.cerca-articoli-normative-aggiornamenti", "Cerca articoli, normative, aggiornamenti...")}
+              </label>
               <input
+                id="news-search"
                 type="text"
                 placeholder={t("news-page-hero.cerca-articoli-normative-aggiornamenti", "Cerca articoli, normative, aggiornamenti...")}
                 value={searchQuery}
@@ -79,8 +85,7 @@ export default function NewsPageHero({ searchQuery, onSearchChange }: NewsPageHe
                   background: '#ffffff',
                   border: 'none',
                   borderRadius: '0.75rem',
-                  fontSize: '1rem',
-                  outline: 'none'
+                  fontSize: '1rem'
                 }}
                 onFocus={(e) => {
                   e.currentTarget.style.boxShadow = '0 0 0 2px rgba(255,255,255,0.3)';
