@@ -76,12 +76,43 @@ export default function ContattiForm({
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState<string>('');
   const [pivaError, setPivaError] = useState<string>('');
+  // Errori per campo (nome del campo -> messaggio), collegati con aria-describedby.
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  // Centrato, così l'etichetta non resta sotto l'intestazione fissa.
+  const showField = (field?: HTMLElement | null) => {
+    field?.focus({ preventScroll: true });
+    field?.scrollIntoView({ block: 'center' });
+  };
+  const focusField = (form: HTMLFormElement, name: string) =>
+    showField(form.querySelector<HTMLElement>(`[name="${name}"]`));
+
+  // Validazione del browser: il messaggio resta sotto il campo e il focus va sul primo errore.
+  const handleInvalid = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const field = e.target as HTMLInputElement;
+    setErrors((prev) => ({ ...prev, [field.name]: field.validationMessage }));
+    if (field.form?.querySelector(':invalid') === field) showField(field);
+  };
+
+  const errorProps = (name: string) => ({
+    'aria-invalid': errors[name] ? true : undefined,
+    'aria-describedby': errors[name] ? `${uid}-${name}-error` : undefined,
+  });
+
+  const fieldError = (name: string) =>
+    errors[name] ? (
+      <p id={`${uid}-${name}-error`} role="alert" style={{ marginTop: '0.4rem', fontSize: '0.75rem', color: '#991b1b' }}>
+        {errors[name]}
+      </p>
+    ) : null;
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
 
     // L'errore della P.IVA viene mostrato solo al blur: mentre si scrive lo nascondiamo.
     if (name === 'partitaIva') setPivaError('');
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
     
     if (type === 'checkbox') {
       const checked = (e.target as HTMLInputElement).checked;
@@ -105,6 +136,8 @@ export default function ContattiForm({
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    setErrors({});
     // Anti doppio submit (doppio clic / Invio ripetuto prima del re-render).
     if (submitting.current) return;
     submitting.current = true;
@@ -116,6 +149,7 @@ export default function ContattiForm({
       const piva = validatePiva(formData.partitaIva);
       if (!piva.valid) {
         setPivaError(pivaErrorMessage(piva.error));
+        focusField(form, 'partitaIva');
         setStatus('idle');
         submitting.current = false;
         return;
@@ -131,16 +165,18 @@ export default function ContattiForm({
         email = contatto;
         telefono = '';
         if (!EMAIL_RE.test(email)) {
-          setStatus('error');
-          setFeedback(t("contatti-form.email-non-valida", "Inserisci un indirizzo email valido."));
+          setStatus('idle');
+          setErrors({ contatto: t("contatti-form.email-non-valida", "Inserisci un indirizzo email valido.") });
+          focusField(form, 'contatto');
           submitting.current = false;
           return;
         }
       } else {
         telefono = contatto;
         if (contatto.replace(/\D/g, '').length < 6) {
-          setStatus('error');
-          setFeedback(t("contatti-form.telefono-o-email-non-valido", "Inserisci un numero di telefono o un'email validi."));
+          setStatus('idle');
+          setErrors({ contatto: t("contatti-form.telefono-o-email-non-valido", "Inserisci un numero di telefono o un'email validi.") });
+          focusField(form, 'contatto');
           submitting.current = false;
           return;
         }
@@ -156,7 +192,10 @@ export default function ContattiForm({
 
       const data = await res.json().catch(() => ({}));
 
-      if (data.fieldErrors?.partitaIva) setPivaError(data.fieldErrors.partitaIva);
+      if (data.fieldErrors?.partitaIva) {
+        setPivaError(data.fieldErrors.partitaIva);
+        focusField(form, 'partitaIva');
+      }
 
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Invio non riuscito. Riprova più tardi.');
@@ -205,6 +244,10 @@ export default function ContattiForm({
           }
         }
         
+        .form-input-field[aria-invalid="true"] {
+          border-color: #dc2626 !important;
+        }
+
         .form-input-field:focus {
           border-color: #2c5282 !important;
           box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.1) !important;
@@ -277,7 +320,7 @@ export default function ContattiForm({
             <span>{feedback}</span>
           </div>
         ) : (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} onInvalid={handleInvalid}>
           {/* Griglia - 2 colonne desktop, 1 colonna mobile */}
           <div className="form-grid" style={{
             display: 'grid',
@@ -303,6 +346,8 @@ export default function ContattiForm({
                 type="text" 
                 id={`${uid}-nome`}
                 aria-required="true"
+                autoComplete="name"
+                {...errorProps('nome')}
                 name="nome"
                 value={formData.nome}
                 onChange={handleChange}
@@ -319,6 +364,7 @@ export default function ContattiForm({
                   transition: 'all 0.2s ease'
                 }}
               />
+              {fieldError('nome')}
             </div>
 
             {/* Email */}
@@ -340,6 +386,8 @@ export default function ContattiForm({
                 type="email" 
                 id={`${uid}-email`}
                 aria-required="true"
+                autoComplete="email"
+                {...errorProps('email')}
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
@@ -356,6 +404,7 @@ export default function ContattiForm({
                   transition: 'all 0.2s ease'
                 }}
               />
+              {fieldError('email')}
             </div>
             )}
 
@@ -376,6 +425,7 @@ export default function ContattiForm({
               <input 
                 type="text" 
                 id={`${uid}-azienda`}
+                autoComplete="organization"
                 name="azienda"
                 value={formData.azienda}
                 onChange={handleChange}
@@ -456,11 +506,12 @@ export default function ContattiForm({
                 type={isShort ? 'text' : 'tel'}
                 id={`${uid}-telefono`}
                 aria-required="true"
+                {...errorProps(isShort ? 'contatto' : 'telefono')}
                 name={isShort ? 'contatto' : 'telefono'}
                 value={isShort ? formData.contatto : formData.telefono}
                 onChange={handleChange}
                 required
-                autoComplete={isShort ? 'tel' : undefined}
+                autoComplete="tel"
                 placeholder={isShort ? t("contatti-form.telefono-o-email-placeholder", "+39 123456789 oppure email") : "+39 123456789"}
                 className="form-input-field"
                 style={{
@@ -473,6 +524,7 @@ export default function ContattiForm({
                   transition: 'all 0.2s ease'
                 }}
               />
+              {fieldError(isShort ? 'contatto' : 'telefono')}
             </div>
 
             {/* Servizio */}
@@ -492,6 +544,7 @@ export default function ContattiForm({
               </label>
               <select
                 id={`${uid}-servizio`}
+                {...errorProps('servizio')}
                 name="servizio"
                 value={formData.servizio}
                 onChange={handleChange}
@@ -516,6 +569,7 @@ export default function ContattiForm({
                 <option value="sicurezza"><T k="contatti-form.sicurezza-sul-lavoro">Sicurezza sul lavoro</T></option>
                 <option value="formazione"><T k="contatti-form.formazione">Formazione</T></option>
               </select>
+              {fieldError('servizio')}
             </div>
             )}
 
@@ -623,6 +677,7 @@ export default function ContattiForm({
               <input 
                 type="checkbox" 
                 id={`${uid}-privacy`}
+                {...errorProps('privacy')}
                 name="privacy"
                 checked={formData.privacy}
                 onChange={handleChange}
@@ -643,6 +698,7 @@ export default function ContattiForm({
                 <T k="contatti-form.acconsento-al-trattamento-dei-dati-personali">Acconsento al trattamento dei dati personali secondo la privacy policy di PromoSan.</T>
               </span>
             </label>
+              {fieldError('privacy')}
           </div>
 
           {/* Sicurezza */}
