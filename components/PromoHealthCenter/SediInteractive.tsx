@@ -61,9 +61,9 @@ const SediInteractive = ({ sediData, servizi }: SediInteractiveProps) => {
         {/* COLONNA MAPPA - a destra su desktop, sotto su mobile */}
         <div className="sedi-content-left">
           <div className="sedi-map-wrapper">
-            <h3 className="sedi-map-title">
+            <h2 className="sedi-map-title">
               <T k="sedi-interactive.mappa">Mappa -</T> {sediData[sedeAttiva].regione}
-            </h3>
+            </h2>
             {mappeCaricate.includes(sedeAttiva) ? (
               <MappaIframe
                 key={sedeAttiva}

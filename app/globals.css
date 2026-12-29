@@ -2276,6 +2276,18 @@ header li button,
   padding-bottom: var(--space-xs);
 }
 
+/* Titoli h2 nella pagina Sedi: su schermo piccolo restano della misura di prima */
+@media (max-width: 768px) {
+  h2.sedi-map-title,
+  h2.rete-partner-title {
+    font-size: 1.25rem !important;
+  }
+
+  h2.sede-services-title {
+    font-size: var(--text-lg) !important;
+  }
+}
+
 .sedi-map-title::after {
   content: '';
   position: absolute;

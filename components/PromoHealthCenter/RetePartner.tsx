@@ -32,7 +32,7 @@ export default function RetePartner({
         >
           {/* TESTO A SINISTRA */}
           <div style={{ width: '100%' }} className="rete-partner-text">
-            <h3 style={{ 
+            <h2 className="rete-partner-title" style={{ 
               fontSize: '2rem', 
               fontWeight: 'bold', 
               color: '#2c5282',
@@ -47,7 +47,7 @@ export default function RetePartner({
                 marginTop: '0.75rem',
                 borderRadius: '2px'
               }}></span>
-            </h3>
+            </h2>
 
             <p
               style={{
