@@ -193,7 +193,7 @@ export default function ServiziInSviluppo({
                   transition: 'color 0.3s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.color = '#4299e1';
+                  e.currentTarget.style.color = '#2b6cb0';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.color = '#2c5282';

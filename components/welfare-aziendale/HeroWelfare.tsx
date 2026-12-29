@@ -150,7 +150,7 @@ export default function HeroWelfare({
             data-animate="true"
             style={{
               marginBottom: '2rem',
-              fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+              fontSize: 'clamp(min(2rem, 8.5vw), 5vw, 3.5rem)',
               fontWeight: '800',
               lineHeight: '1.2',
               color: '#ffffff',

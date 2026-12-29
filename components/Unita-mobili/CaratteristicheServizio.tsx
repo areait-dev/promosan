@@ -3,6 +3,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { T, useT } from "@/components/Testi";
+import PauseButton from "@/components/Carousel/PauseButton";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 interface Caratteristica {
   id: number;
@@ -67,13 +69,17 @@ export default function CaratteristicheServizio({
     setCurrentIndex((prev) => (prev === 0 ? interiorImages.length - 1 : prev - 1));
   };
 
+  // Pausa scelta dall'utente (pulsante); con "riduci movimento" non parte affatto.
+  const [userPaused, setUserPaused] = useState(false);
+  const reducedMotion = useReducedMotion();
+
   useEffect(() => {
-    if (isPaused || interiorImages.length <= 1) return;
+    if (isPaused || userPaused || reducedMotion || interiorImages.length <= 1) return;
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev === interiorImages.length - 1 ? 0 : prev + 1));
     }, 4500);
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, userPaused, reducedMotion]);
 
   return (
     <section
@@ -123,6 +129,8 @@ export default function CaratteristicheServizio({
                     key={src}
                     src={src}
                     alt={`Interno unità mobile - vista ${idx + 1}`}
+                    // le foto fuori vista non vengono lette dagli screen reader
+                    aria-hidden={idx !== currentIndex}
                     className="h-full w-full flex-shrink-0 object-cover"
                     loading={idx === 0 ? 'eager' : 'lazy'}
                   />
@@ -167,6 +175,10 @@ export default function CaratteristicheServizio({
                   />
                 ))}
               </div>
+            )}
+
+            {interiorImages.length > 1 && !reducedMotion && (
+              <PauseButton paused={userPaused} onToggle={() => setUserPaused((v) => !v)} />
             )}
           </div>
         )}
