@@ -2523,6 +2523,7 @@ header li button,
 
 .btn-contact:hover {
   background: var(--color-dark);
+  color: var(--color-white);
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
 }
@@ -2744,6 +2745,7 @@ header li button,
 }
 
 .btn-white:hover {
+  color: var(--color-primary);
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
   background: rgba(255, 255, 255, 0.95);

@@ -89,7 +89,7 @@ export default function CardServizio({
             transition: 'color 0.3s ease'
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.color = '#4299e1';
+            e.currentTarget.style.color = '#2b6cb0';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.color = '#2c5282';
@@ -113,7 +113,7 @@ export default function CardServizio({
               transition: 'all 0.3s ease'
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#4299e1';
+              e.currentTarget.style.background = '#2b6cb0';
               e.currentTarget.style.color = '#ffffff';
               e.currentTarget.style.transform = 'scale(1.05)';
             }}
@@ -222,7 +222,7 @@ export default function CardServizio({
                     transition: 'color 0.3s ease'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.color = '#4299e1';
+                    e.currentTarget.style.color = '#2b6cb0';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.color = '#2c5282';
@@ -279,7 +279,7 @@ export default function CardServizio({
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.transform = 'translateX(0.5rem)';
-          e.currentTarget.style.color = '#4299e1';
+          e.currentTarget.style.color = '#2b6cb0';
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.transform = 'translateX(0)';
