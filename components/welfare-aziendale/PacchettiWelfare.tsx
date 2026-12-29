@@ -283,6 +283,8 @@ export default function PacchettiWelfare({ items }: PacchettiWelfareProps = {}) 
                     }}
                   >
                     • {feature.text}
+                    {/* la barratura non viene letta dagli screen reader */}
+                    {!feature.included && <span className="sr-only"> Non incluso</span>}
                   </li>
                 ))}
               </ul>
