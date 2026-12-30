@@ -27,6 +27,8 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Medicina del Lavoro e Sorveglianza Sanitaria | PromoSan',
+  description:
+    'Medicina del lavoro con PromoSan: nomina del Medico Competente, sorveglianza sanitaria, visite mediche e sopralluoghi in azienda secondo il D.Lgs. 81/08.',
 };
 
 export default async function MedicinaDelLavoroPage() {

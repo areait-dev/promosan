@@ -20,6 +20,8 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Unità Mobili per la Medicina del Lavoro | PromoSan',
+  description:
+    'Unità Mobili PromoSan attrezzate per le visite di medicina del lavoro direttamente in azienda, nei cantieri e nei centri operativi sul territorio.',
 };
 
 export default async function UnitaMobiliPage() {
