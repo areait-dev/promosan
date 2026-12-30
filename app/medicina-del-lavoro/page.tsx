@@ -12,6 +12,7 @@ import CtaSection from '../../components/medicina-del-lavoro/CtaSection';
 import ServiceHeroCta from '../../components/ServicePage/ServiceHeroCta';
 import ServiceQuoteSection from '../../components/ServicePage/ServiceQuoteSection';
 import MobileStickyBar from '../../components/ServicePage/MobileStickyBar';
+import type { Metadata } from 'next';
 import { draftMode } from 'next/headers';
 import {
   getGlobalOptions,
@@ -23,6 +24,12 @@ import {
 } from '@/lib/wordpress';
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: 'Medicina del Lavoro e Sorveglianza Sanitaria | PromoSan',
+  description:
+    'Medicina del lavoro con PromoSan: nomina del Medico Competente, sorveglianza sanitaria, visite mediche e sopralluoghi in azienda secondo il D.Lgs. 81/08.',
+};
 
 export default async function MedicinaDelLavoroPage() {
   const { isEnabled: draft } = await draftMode();
