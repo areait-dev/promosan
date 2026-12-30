@@ -17,9 +17,9 @@ import {
 export const revalidate = 60;
 
 export const metadata = {
-  title: 'Le Nostre Sedi | Promo Health Center - Sicilia e Veneto',
+  title: 'Le Nostre Sedi in Sicilia, Veneto e Piemonte | PromoSan',
   description:
-    'Scopri le nostre sedi in Sicilia e Veneto. Medicina del lavoro, sorveglianza sanitaria e servizi per la salute dei lavoratori.',
+    'Scopri le nostre sedi in Sicilia, Veneto e Piemonte. Medicina del lavoro, sorveglianza sanitaria e servizi per la salute dei lavoratori.',
 };
 
 interface SedeData {

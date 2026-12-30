@@ -5,6 +5,7 @@ import ServiceQuoteSection from '../../components/ServicePage/ServiceQuoteSectio
 import MobileStickyBar from '../../components/ServicePage/MobileStickyBar';
 import VantaggiUnitaMobili from '../../components/Unita-mobili/VantaggiUnitaMobili';
 import CaratteristicheServizio from '../../components/Unita-mobili/CaratteristicheServizio';
+import type { Metadata } from 'next';
 import { draftMode } from 'next/headers';
 import {
   getGlobalOptions,
@@ -16,6 +17,10 @@ import {
 } from '@/lib/wordpress';
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: 'Unità Mobili per la Medicina del Lavoro | PromoSan',
+};
 
 export default async function UnitaMobiliPage() {
   const { isEnabled: draft } = await draftMode();
